@@ -67,7 +67,33 @@ label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var
   <div><label class="l" for="sName">Аты-жөні</label><input id="sName" autocomplete="name" placeholder="Мысалы: Әлиев Нұрсұлтан"></div>
   <div><label class="l" for="sClass">Сынып</label><input id="sClass" value="11 «Ә»"></div>
  </div>
- <div class="timer" id="timerBox"><span>Қалған уақыт (жаза бастағанда қосылады)</span><strong id="timer">25:00</strong></div>
+ <div class="timer" id="timerBox"><span>Қалған уақыт («Жұмысты бастау» басылғанда қосылады)</span><strong id="timer">25:00</strong></div>
+</section>
+
+<style>
+.rules ul{margin:10px 0 0;padding-left:20px}.rules li{margin:4px 0}
+.rules li b{color:var(--red)}
+.status{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--okbg);color:var(--ok)}
+.status.bad{background:var(--redbg);color:var(--red)}
+.status i{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none}
+.guardnote{font-size:13px;color:var(--red);font-weight:600;min-height:1em;margin-top:4px}
+#lock{position:fixed;inset:0;z-index:50;background:rgba(10,20,18,.92);display:none;align-items:center;justify-content:center;padding:16px}
+#lock.on{display:flex}
+#lock .box{background:var(--paper);color:var(--ink);border-radius:20px;max-width:480px;width:100%;padding:26px;border-top:6px solid var(--red)}
+#lock h2{font-size:26px;color:var(--red)}
+</style>
+<section class="card rules" id="rules">
+ <h2 style="font-size:22px">Жұмыс ережесі</h2>
+ <ul>
+  <li>Жұмыс басталғаннан кейін <b>басқа бетке, браузерге не қосымшаға өтуге болмайды</b>. Өтсеңіз, платформа бірден бұғатталады, жұмысыңыз сол күйінде мұғалімге «бұзушылық» белгісімен барады.</li>
+  <li>Жауап өрістеріне <b>көшіріп қою (вставка) жабық</b> — тек өзіңіз тересіз.</li>
+  <li>Эссені абзацқа бөліп жазыңыз (Enter): кіріспе, негізгі бөлім, қорытынды. Абзацтар мұғалімге сол қалпында барады.</li>
+  <li>Дәптерді суретке түсіру үшін ғана камера ашуға рұқсат бар.</li>
+  <li>«Жұмысты аяқтау» басылғаннан кейін жауаптар өзгертілмейді.</li>
+ </ul>
+ <button class="btn" id="startBtn" style="background:var(--deep);color:#fff;margin-top:16px">Жұмысты бастау</button>
+ <p id="startErr" role="alert" style="color:var(--red);font-weight:600;margin:10px 0 0"></p>
+ <div class="status" id="status" hidden><i></i><span id="statusTxt">Бақылау қосулы — бетте қалыңыз</span></div>
 </section>
 
 <style>
@@ -86,7 +112,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
  <h2><i>1</i>Шығармада қандай мәселе көтерілген?</h2>
  <p class="q">Шығармадан кем дегенде <b>2 мысал</b> келтіріңіз.</p>
  <div class="pts"><span>Мәселені анықтайды — 2 балл</span><span>2 мысал келтіреді — 2 балл</span></div>
- <textarea id="a1" placeholder="Романда … мәселесі көтерілген. Мысалы, біріншіден … Екіншіден …"></textarea>
+ <textarea id="a1" spellcheck="false" autocomplete="off" placeholder="Романда … мәселесі көтерілген. Мысалы, біріншіден … Екіншіден …"></textarea>
  <div class="wc"><span id="w1">0 сөз</span><span>Кеңес: мысалдарды «біріншіден», «екіншіден» деп бөліңіз</span></div>
 </section>
 
@@ -95,7 +121,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
  <p class="q">Кейіпкердің өмірден түңілу себебін түсіндіріңіз.</p>
  <blockquote>«...Бұ заман, бұ қоғамның өгей баласы екен Едіге, енді аялдайтын несі қалды?! Бұған кер заман сыртын берген екен, бұл неге сол кер заманға сыртын бермеске?! Едігемен ұстасқан, Едігемен тістескен заман!!! Кер заман!!! Мен жеңілдім! Сен жеңдің! Мен жалғыз да, сен – көпсің. Сен қал! Мен кеттім! Қарамды батырдым. Қош!!! Едігесіз қалғанына бұл қоғам, бұ заман қуанбаса, қуармайтын тәрізді. Жалғызға қашанда жабыла кетуге бейім, ылғи да жалғызды жайпап тастауға бейім, қатыгез де әділетсіз дүние кәзірде тұлан тұтып тұр, бұны тезірек қыр асыра тұрып қарасын батырғысы келетіндей...»</blockquote>
  <div class="pts"><span>Астарлы ойды анықтайды — 1 балл</span><span>Себебін түсіндіреді — 1 балл</span></div>
- <textarea id="a2" placeholder="Автор бұл үзінді арқылы … деген астарлы ойды жеткізеді. Едігенің өмірден түңілуінің себебі — …, өйткені …"></textarea>
+ <textarea id="a2" spellcheck="false" autocomplete="off" placeholder="Автор бұл үзінді арқылы … деген астарлы ойды жеткізеді. Едігенің өмірден түңілуінің себебі — …, өйткені …"></textarea>
  <div class="wc"><span id="w2">0 сөз</span><span>Үзіндіні көшірмей, өз сөзіңізбен жазыңыз</span></div>
 </section>
 
@@ -104,8 +130,8 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
  <blockquote>«Адамға, ең алдымен, жанның қажеті, рухтың азығы қажет. Соны ұмытқан сәттен бастап, адамның хайуаннан көп айырмасы болмайды».</blockquote>
  <p class="q">Үзіндіде автор қандай ғаламдық мәселені қозғаған? <b>«Едіге – тағдыр тәлкегіне қарамастан рух тәуелсіздігі үшін күрескен жанкешті адам»</b> тақырыбында әдеби эссе жазыңыз. Сөз көлемі — <b>100–120 сөз</b>.</p>
  <div class="pts"><span>Ғаламдық мәселені анықтайды — 2 балл</span><span>Тарихи оқиғалармен байланыстырады — 1 балл</span><span>Креативтілік — 1 балл</span></div>
- <textarea id="a3" placeholder="Тақырып. Кіріспе — ғаламдық мәселе… Негізгі бөлім — Едіге бейнесі, тарихи кезең… Қорытынды — менің ойымша…"></textarea>
- <div class="wc"><span><b id="w3">0</b> / 100–120 сөз</span><span>Өз пікіріңізді, тарихи кезеңді міндетті түрде қосыңыз</span></div>
+ <textarea id="a3" spellcheck="false" autocomplete="off" placeholder="Тақырып. Кіріспе — ғаламдық мәселе… Негізгі бөлім — Едіге бейнесі, тарихи кезең… Қорытынды — менің ойымша…"></textarea>
+ <div class="wc"><span><b id="w3">0</b> / 100–120 сөз</span><span><b id="p3">0</b> абзац · кемінде 3</span></div>
 </section>
 
 <style>
@@ -132,10 +158,10 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
  <p id="camErr" style="color:var(--red);font-weight:600;margin:8px 0 0;font-size:14px"></p>
 </section>
 
-<section class="card">
+<section class="card" id="checkCard">
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
-  <button class="btn" id="checkBtn" style="background:var(--red);color:#fff">Жұмысты тексеру</button>
-  <span style="font-size:14px;color:var(--mute)" id="tries">Жауаптар осы құрылғыда автоматты сақталады</span>
+  <button class="btn" id="checkBtn" style="background:var(--red);color:#fff">Жұмысты аяқтау және тексеру</button>
+  <span style="font-size:14px;color:var(--mute)" id="tries">Жауаптар осы құрылғыда автоматты сақталады. Аяқтағаннан кейін өзгертуге болмайды.</span>
  </div>
  <p id="formErr" role="alert" style="color:var(--red);font-weight:600;margin:10px 0 0"></p>
 </section>
@@ -222,6 +248,16 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 
 </main>
 
+<div id="lock" role="alertdialog" aria-modal="true" aria-labelledby="lockH">
+ <div class="box">
+  <h2 id="lockH">Жұмыс бұғатталды</h2>
+  <p style="margin:10px 0 0">Сіз жұмыс кезінде платформадан шығып, басқа бетке не қосымшаға өттіңіз. Ереже бойынша жауаптарды енді өзгертуге болмайды.</p>
+  <p style="margin:10px 0 0;font-weight:600" id="lockInfo"></p>
+  <p style="margin:10px 0 0;color:var(--mute);font-size:15px">Жұмысыңыз сол күйінде тексеріледі және мұғалімге «бұзушылық» белгісімен жіберіледі.</p>
+  <button class="btn" id="lockSend" style="background:var(--red);color:#fff;margin-top:16px;width:100%">Нәтижені көру және мұғалімге жіберу</button>
+ </div>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -249,6 +285,7 @@ const K={
 const DICT={'ушін':'үшін','ушин':'үшін','үшын':'үшін','шыгарма':'шығарма','шыгармада':'шығармада','шыгарманың':'шығарманың','кейипкер':'кейіпкер','кейпкер':'кейіпкер','кейіпкр':'кейіпкер','тагдыр':'тағдыр','тағдир':'тағдыр','менин':'менің','менын':'менің','озинин':'өзінің','озінің':'өзінің','адамгершилик':'адамгершілік','адамгершілик':'адамгершілік','қогам':'қоғам','когам':'қоғам','қогамның':'қоғамның','жалгыз':'жалғыз','жалғиз':'жалғыз','әділетсиз':'әділетсіз','кеңестик':'кеңестік','тәуелсиздик':'тәуелсіздік','тауелсіздік':'тәуелсіздік','тәуелсіздик':'тәуелсіздік','автордын':'автордың','мәселени':'мәселені','мaселе':'мәселе','маселе':'мәселе','себеби':'себебі','өйткени':'өйткені','ойткені':'өйткені','сондыктан':'сондықтан','қазырғы':'қазіргі','казіргі':'қазіргі','кәзіргі':'қазіргі','кәзір':'қазір','ғаламдык':'ғаламдық','галамдық':'ғаламдық','ессе':'эссе','жалган':'жалған','дуние':'дүние','дүния':'дүние','өмир':'өмір','омір':'өмір','адамнын':'адамның','халыктың':'халықтың','халык':'халық','ұлттык':'ұлттық','уақит':'уақыт','уакыт':'уақыт','бирақ':'бірақ','бирак':'бірақ','бірак':'бірақ','мысали':'мысалы','біріншиден':'біріншіден','екіншиден':'екіншіден','жане':'және','жəне':'және','рухани':null,'руханиат':'руханият','едигe':'Едіге','идеге':'Едіге','едыге':'Едіге','ойымшa':'ойымша','ойымша':null,'пикірім':'пікірім','пікирім':'пікірім','заманнын':'заманның','романнын':'романның','шығармадағы':null,'күрескен':null,'күресті':null,'курес':'күрес','күресу':null,'тауелсіз':'тәуелсіз','рухтын':'рухтың','жаннын':'жанның','азыгы':'азығы','хайуанан':'хайуаннан'};
 const NAMES=['едіге','елубай','смағұл','қазақстан','алаш'];
 const KZ=/[әғқңөұүһі]/i;
+const paras=t=>t.split(/\n+/).filter(s=>s.trim()).length;
 
 function literacy(t,label){
  const out=[],spans=[];
@@ -312,19 +349,74 @@ function grade(){
  if(!s)tip(idea,'3-тапсырма: жеке пікір мен креативтілік жеткіліксіз. «Менің ойымша…» деп өз көзқарасыңызды айтып, теңеу (сияқты, секілді), риторикалық сұрақ, бүгінгі өмірмен байланыс қосыңыз.');
  if(w3&&(w3<100||w3>120))tip(task,'3-тапсырма: эссе көлемі '+w3+' сөз. Талап — 100–120 сөз. '+(w3<100?(100-w3)+' сөз қосыңыз.':(w3-120)+' сөз қысқартыңыз.'));
  if(w3&&!/едіге/i.test(a3))tip(task,'3-тапсырма: эссе тақырыбы Едіге туралы, бірақ кейіпкердің есімі аталмаған.');
- if(w3>=40&&!/\n/.test(a3))tip(task,'3-тапсырма: эссе құрылымы (кіріспе — негізгі бөлім — қорытынды) абзацтарға бөлінбеген.','w');
+ const pc=paras(a3);if(w3>=40&&pc<3)tip(task,'3-тапсырма: эссе '+pc+' абзацтан тұрады. Кемінде 3 абзац керек: кіріспе, негізгі бөлім, қорытынды (жаңа абзац — Enter).','w');
  if(cp3>=3)tip(task,'3-тапсырма: үзінді көшіріліп берілген — дәйексөзді қысқа келтіріп, өз ойыңызды көбірек жазыңыз.','w');
  [[a1,1],[a2,2],[a3,3]].forEach(([a,n])=>{if(!a)tip(task,n+'-тапсырма орындалмаған.')});
  const lit=[[a1,'1-тапсырма'],[a2,'2-тапсырма'],[a3,'3-тапсырма']].map(([t,l])=>({t,l,...literacy(t,l)}));
- return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3]};
+ return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3],p3:paras(a3)};
 }
 
-/* уақыт, сақтау */
+/* уақыт, сақтау, бақылау */
 let start=+store.get('bjb4_start')||0,tries=+store.get('bjb4_tries')||0,last=null;
-const tick=()=>{if(!start)return;const left=25*60-Math.floor((Date.now()-start)/1000);const v=Math.max(0,left);$('timer').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('timerBox').classList.toggle('low',v<300);if(left<=0)$('timerBox').firstElementChild.textContent='Уақыт аяқталды — жұмысты тексеріп, жіберіңіз'};
-setInterval(tick,1000);tick();
-['sName','sClass','a1','a2','a3'].forEach(id=>{const v=store.get('bjb4_'+id);if(v!==null&&v!=='')$(id).value=v;$(id).addEventListener('input',()=>{store.set('bjb4_'+id,$(id).value);if(/^a/.test(id)&&!start){start=Date.now();store.set('bjb4_start',start)}counts()})});
-function counts(){const w=[1,2,3].map(i=>words($('a'+i).value).length);$('w1').textContent=w[0]+' сөз';$('w2').textContent=w[1]+' сөз';const b=$('w3');b.textContent=w[2];b.className=w[2]>=100&&w[2]<=120?'good':(w[2]?'bad':'')}
+let state=store.get('bjb4_state')||'idle';
+let viol=[];try{viol=JSON.parse(store.get('bjb4_viol')||'[]')}catch(e){}
+let pasteTry=+store.get('bjb4_paste')||0,allowUntil=0;
+const AREAS=['a1','a2','a3'];
+const hhmm=t=>new Date(t).toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const tick=()=>{if(!start||state!=='active')return;const left=25*60-Math.floor((Date.now()-start)/1000);const v=Math.max(0,left);$('timer').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('timerBox').classList.toggle('low',v<300);if(left<=0)$('timerBox').firstElementChild.textContent='Уақыт аяқталды — «Жұмысты аяқтау» батырмасын басыңыз'};
+setInterval(tick,1000);
+['sName','sClass','a1','a2','a3'].forEach(id=>{const v=store.get('bjb4_'+id);if(v!==null&&v!=='')$(id).value=v;$(id).addEventListener('input',()=>{store.set('bjb4_'+id,$(id).value);counts()})});
+function counts(){const w=AREAS.map(i=>words($(i).value).length);$('w1').textContent=w[0]+' сөз';$('w2').textContent=w[1]+' сөз';const b=$('w3');b.textContent=w[2];b.className=w[2]>=100&&w[2]<=120?'good':(w[2]?'bad':'');const pc=paras($('a3').value),pb=$('p3');pb.textContent=pc;pb.className=pc>=3?'good':(pc?'bad':'')}
+
+/* көшіріп қоюға тыйым */
+const prev={};
+function guardMsg(id,txt){let n=$(id).parentNode.querySelector('.guardnote');if(!n){n=document.createElement('p');n.className='guardnote';$(id).insertAdjacentElement('afterend',n)}n.textContent=txt;clearTimeout(n._t);n._t=setTimeout(()=>n.textContent='',4000)}
+function blocked(id){pasteTry++;store.set('bjb4_paste',pasteTry);guardMsg(id,'Көшіріп қоюға болмайды — жауапты өзіңіз жазыңыз. (Әрекет мұғалімге хабарланады)')}
+AREAS.forEach(id=>{const el=$(id);prev[id]=el.value;
+ ['paste','drop'].forEach(ev=>el.addEventListener(ev,e=>{e.preventDefault();blocked(id)}));
+ el.addEventListener('dragover',e=>e.preventDefault());
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&/^[vV]$|^Insert$/.test(e.key)||e.shiftKey&&e.key==='Insert'){e.preventDefault();blocked(id)}});
+ el.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertFromYank|insertReplacementText(?!$)/.test(e.inputType)||e.inputType.startsWith('insertFrom')){e.preventDefault();blocked(id);return}
+  if(e.data&&e.data.length>25&&e.inputType!=='insertCompositionText'){e.preventDefault();blocked(id)}});
+ el.addEventListener('input',e=>{const d=el.value.length-prev[id].length;if(d>25&&e.inputType!=='insertLineBreak'){el.value=prev[id];blocked(id);store.set('bjb4_'+id,el.value);counts();return}prev[id]=el.value});
+});
+
+/* басқа бетке өтуді бақылау */
+function lockNow(reason){
+ if(state!=='active'||Date.now()<allowUntil)return;
+ viol.push({t:Date.now(),r:reason});store.set('bjb4_viol',JSON.stringify(viol));
+ state='locked';store.set('bjb4_state',state);applyState();
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lockNow('басқа бетке/қосымшаға өтті')});
+window.addEventListener('pagehide',()=>lockNow('бетті жапты не жаңартты'));
+window.addEventListener('blur',()=>{setTimeout(()=>{if(!document.hasFocus())lockNow('басқа терезеге өтті')},1200)});
+['camIn','galIn'].forEach(id=>$(id).closest('label').addEventListener('click',()=>{allowUntil=Date.now()+180000}));
+['camIn','galIn'].forEach(id=>$(id).addEventListener('change',()=>{allowUntil=Date.now()+1500}));
+window.addEventListener('focus',()=>{if(allowUntil>Date.now())allowUntil=Date.now()+1500});
+
+function applyState(){
+ const work=[...document.querySelectorAll('.task'),$('nb'),$('checkCard')];
+ work.forEach(s=>s.style.display=state==='idle'?'none':'');
+ const ro=state==='locked'||state==='done';
+ AREAS.forEach(id=>{$(id).readOnly=ro});
+ $('sName').readOnly=$('sClass').readOnly=state!=='idle';
+ $('startBtn').hidden=state!=='idle';
+ $('status').hidden=state==='idle';
+ $('status').classList.toggle('bad',state==='locked');
+ $('statusTxt').textContent=state==='active'?'Бақылау қосулы — бетте қалыңыз':state==='locked'?'Жұмыс бұғатталды: платформадан шығу тіркелді':'Жұмыс аяқталды';
+ $('checkBtn').hidden=ro;
+ document.querySelectorAll('#nb .cam label').forEach(l=>l.style.display=(state==='active'||state==='done')?'':'none');
+ $('lock').classList.toggle('on',state==='locked'&&!last);
+ if(viol.length)$('lockInfo').textContent='Тіркелді: '+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ');
+}
+$('startBtn').onclick=()=>{
+ if(!$('sName').value.trim()){$('startErr').textContent='Алдымен аты-жөніңізді жазыңыз.';$('sName').focus();return}
+ $('startErr').textContent='';
+ state='active';store.set('bjb4_state',state);start=Date.now();store.set('bjb4_start',start);
+ applyState();tick();document.querySelector('.task').scrollIntoView({behavior:'smooth'});
+};
+$('lockSend').onclick=()=>{finish()};
 counts();
 if(tries)$('tries').textContent='Тексеру саны: '+tries;
 
@@ -351,27 +443,29 @@ function litHTML(R){
 }
 function listHTML(a,k){if(!a.length)return `<div class="err g"><b>${k==='idea'?'Идея толық ашылған.':'Тапсырма талапқа сай орындалған.'}</b></div>`;return a.map(e=>`<div class="err ${e.k==='w'?'w':''}"><p>${esc(e.msg)}</p></div>`).join('')}
 
-function report(R,short){
+function report(R){
  const n=$('sName').value.trim(),cl=$('sClass').value.trim();
- const mins=start?Math.round((Date.now()-start)/60000):0;
- const cut=t=>short&&t.length>350?t.slice(0,350)+'…':t;
+ const mins=start?Math.round(((+store.get('bjb4_end')||Date.now())-start)/60000):0;
+ const ans=id=>$(id).value.replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim()||'(орындалмаған)';
+ const essay=ans('a3').split(/\n+/).filter(s=>s.trim()).join('\n\n');
  const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
- return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Нәтиже: '+R.total+' / 10','Тексеру саны: '+tries+' · Уақыт: '+mins+' мин','Дәптер фотосы: '+(shots.length?shots.length+' бет (сурет бөлек жіберіледі)':'жоқ'),'',
+ const mode=viol.length?'⚠️ БҰЗУШЫЛЫҚ: платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). Жұмыс бұғатталды.':'✅ Платформадан шықпады';
+ return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Нәтиже: '+R.total+' / 10','Уақыт: '+mins+' мин','Адалдық бақылауы: '+mode,'Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ'),'Дәптер фотосы: '+(shots.length?shots.length+' бет (сурет бөлек жіберіледі)':'жоқ'),'',
  '— Дескрипторлар —',...R.D.map(d=>`${d.n}) ${d.d}: ${d.s}/${d.max}`),'',
  '— Қатемен жұмыс —','Сауаттылық: '+litN+' ескерту',...R.lit.flatMap(x=>x.out.slice(0,6).map(e=>`• ${x.l}: ${e.msg}${e.frag?' («'+e.frag+'»'+(e.fix?' → '+e.fix:'')+')':''}`)),
  'Идея: '+(R.idea.length?R.idea.length+' ескерту':'толық'),...R.idea.map(e=>'• '+e.msg.split('.')[0]+'.'),
  'Тапсырманы орындау: '+(R.task.length?R.task.length+' ескерту':'толық'),...R.task.map(e=>'• '+e.msg.split('. ')[0]+'.'),'',
- '— Жауаптар —','1) '+cut($('a1').value.trim()),'','2) '+cut($('a2').value.trim()),'','3) Эссе ('+R.w[2]+' сөз): '+cut($('a3').value.trim())].join('\n');
+ '━━━━━━━━━━━━','1-ТАПСЫРМА',ans('a1'),'','━━━━━━━━━━━━','2-ТАПСЫРМА',ans('a2'),'','━━━━━━━━━━━━','3-ТАПСЫРМА · ЭССЕ ('+R.w[2]+' сөз, '+R.p3+' абзац)','«Едіге – тағдыр тәлкегіне қарамастан рух тәуелсіздігі үшін күрескен жанкешті адам»','',essay].join('\n');
 }
 function phone(){let d=$('tPhone').value.replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length>=11&&d.length<=13?d:''}
-function updLinks(){if(!last)return;const p=phone(),full=report(last,false);let txt=full;if(encodeURIComponent(txt).length>7000)txt=report(last,true);
- $('waBtn').href=p?'https://wa.me/'+p+'?text='+encodeURIComponent(txt):'#';$('tgBtn').href=p?'https://t.me/+'+p:'#';$('rep').textContent=full}
+function updLinks(){if(!last)return;const p=phone(),full=report(last);
+ $('waBtn').href=p?'https://wa.me/'+p+'?text='+encodeURIComponent(full):'#';$('tgBtn').href=p?'https://t.me/+'+p:'#';$('rep').textContent=full}
 $('tPhone').addEventListener('input',()=>{$('phErr').textContent='';const p=phone();$('phOk').textContent=p?'Жіберілетін нөмір: +'+p.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5')+' — дұрыс екенін тексеріңіз':'';updLinks()});
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
 const guard=e=>{if(!phone()){e.preventDefault();$('phErr').textContent='Мұғалімнің нөмірін дұрыс енгізіңіз (мысалы, +7 701 123 45 67).';$('tPhone').focus();return false}return true};
-$('waBtn').addEventListener('click',e=>{if(guard(e))copy(report(last,false))});
-$('tgBtn').addEventListener('click',async e=>{if(!guard(e))return;const ok=await copy(report(last,false));$('sendNote').textContent=ok?'Есеп көшірілді ✓ Telegram-да мұғалімнің чатына «Қою» (Paste) жасап, жіберіңіз.':'Көшіру мүмкін болмады — «Есепті көру» арқылы мәтінді белгілеп көшіріңіз.'});
-$('copyBtn').onclick=async()=>{const ok=await copy(report(last,false));$('copyBtn').textContent=ok?'Көшірілді ✓':'Көшіру мүмкін емес';setTimeout(()=>$('copyBtn').textContent='Есепті көшіру',2000)};
+$('waBtn').addEventListener('click',e=>{if(guard(e))copy(report(last))});
+$('tgBtn').addEventListener('click',async e=>{if(!guard(e))return;const ok=await copy(report(last));$('sendNote').textContent=ok?'Есеп көшірілді ✓ Telegram-да мұғалімнің чатына «Қою» (Paste) жасап, жіберіңіз.':'Көшіру мүмкін болмады — «Есепті көру» арқылы мәтінді белгілеп көшіріңіз.'});
+$('copyBtn').onclick=async()=>{const ok=await copy(report(last));$('copyBtn').textContent=ok?'Көшірілді ✓':'Көшіру мүмкін емес';setTimeout(()=>$('copyBtn').textContent='Есепті көшіру',2000)};
 $('showBtn').onclick=()=>{const r=$('rep');r.hidden=!r.hidden;$('showBtn').textContent=r.hidden?'Есепті көру':'Жасыру'};
 
 /* дәптер фотосы */
@@ -425,13 +519,23 @@ $('saveImg').onclick=async()=>{
 };
 $('prevImg').onclick=async()=>{if(!shots.length){$('imgNote').textContent='Фото қосылмаған.';return}if(!sheetURL)await buildSheet();const s=$('sheet');s.src=sheetURL;s.hidden=!s.hidden;$('prevImg').textContent=s.hidden?'Суретті көру':'Жасыру'};
 
+let confirmAt=0;
+function finish(){
+ if(state==='active'||state==='locked'){if(state==='active'){state='done';store.set('bjb4_state',state)}store.set('bjb4_end',Date.now())}
+ tries=1;store.set('bjb4_tries',1);
+ last=grade();sheetURL='';applyState();render(last);updLinks();$('lock').classList.remove('on');
+ $('tries').textContent=viol.length?'Жұмыс бұзушылық белгісімен аяқталды':'Жұмыс аяқталды. Жауаптар өзгертілмейді.';
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
 $('checkBtn').onclick=()=>{
  $('formErr').textContent='';
- if(!$('sName').value.trim()){$('formErr').textContent='Алдымен аты-жөніңізді жазыңыз.';$('sName').focus();return}
- if(![1,2,3].some(i=>$('a'+i).value.trim())){$('formErr').textContent='Ең болмағанда бір тапсырманы орындаңыз.';return}
- tries++;store.set('bjb4_tries',tries);$('tries').textContent='Тексеру саны: '+tries;
- last=grade();sheetURL='';render(last);updLinks();$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ if(!AREAS.some(i=>$(i).value.trim())){$('formErr').textContent='Ең болмағанда бір тапсырманы орындаңыз.';return}
+ if(Date.now()-confirmAt>6000){confirmAt=Date.now();$('formErr').textContent='Аяқтағаннан кейін жауаптарды өзгертуге болмайды. Сенімді болсаңыз, батырманы тағы бір рет басыңыз.';return}
+ finish();
 };
+applyState();
+if(state==='done'||(state==='locked'&&store.get('bjb4_end'))){finish()}
+else if(state==='active')tick();
 
 }
 </script>
