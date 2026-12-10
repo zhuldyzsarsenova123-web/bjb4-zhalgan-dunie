@@ -254,7 +254,14 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 </style>
 <section class="card send" id="send" style="display:none">
  <h2>Мұғалімге жіберу</h2>
- <p class="note" style="margin-top:6px">Мұғаліміңіздің телефон нөмірін енгізіңіз — жұмыс WhatsApp немесе Telegram арқылы жіберіледі.</p>
+ <div id="wordStep" style="margin-top:14px;padding:16px;border:2px solid #2b579a;border-radius:14px">
+  <h3 style="font-size:18px">1-қадам · Жұмысты Word құжатымен жіберу (міндетті)</h3>
+  <p class="note" style="margin-top:6px">Бүкіл жұмыс — баллдар, дескрипторлар, жауаптар (эссе абзацтарымен), қатемен жұмыс және дәптер фотосы — бір Word құжатына жиналады. Мұғалім оны басып шығарып, құжат ретінде сақтай алады.</p>
+  <div class="sendrow"><button class="btn" id="wordSend" style="background:#2b579a;color:#fff">Word файлын жіберу</button><button class="btn ghost" id="wordSave">Word файлын жүктеу</button></div>
+  <p class="note" id="wordNote">«Word файлын жіберу» басқанда телефон WhatsApp не Telegram-ды таңдауды ұсынады — мұғалімнің чатын таңдаңыз. Ұсынбаса, файл жүктеледі: оны чатқа 📎 → «Құжат» арқылы тіркеңіз.</p>
+ </div>
+ <h3 style="font-size:18px;margin-top:20px">2-қадам · Қысқаша есепті хабарламамен жіберу</h3>
+ <p class="note" style="margin-top:6px">Өз мұғаліміңіздің телефон нөмірін <b>өзіңіз теріңіз</b>. Есептің мәтіні тек сол нөмірге WhatsApp не Telegram арқылы барады.</p>
  <div style="margin-top:12px"><label class="l" for="tPhone">Мұғалімнің нөмірі</label><input id="tPhone" type="tel" inputmode="tel" placeholder="+7 701 123 45 67"></div>
  <p id="phOk" style="color:var(--ok);font-weight:600;margin:6px 0 0;font-size:14px"></p><p id="phErr" style="color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px"></p>
  <div class="sendrow">
@@ -264,14 +271,8 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
  <div class="sendrow"><button class="btn ghost" id="copyBtn">Есепті көшіру</button><button class="btn ghost" id="showBtn">Есепті көру</button></div>
  <p class="note" id="sendNote">Telegram мәтінді өзі қоя алмайды: батырманы басқанда есеп көшіріледі, чатқа «Қою» (Paste) жасаңыз.</p>
  <pre id="rep" hidden></pre>
- <div id="wordStep" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
-  <h3 style="font-size:18px">1-қадам · Жұмысты Word құжатымен жіберу</h3>
-  <p class="note" style="margin-top:6px">Бүкіл жұмыс — баллдар, дескрипторлар, жауаптар (эссе абзацтарымен), қатемен жұмыс және дәптер фотосы — бір Word құжатына жиналады. Мұғалім оны басып шығарып, құжат ретінде сақтай алады.</p>
-  <div class="sendrow"><button class="btn" id="wordSend" style="background:#2b579a;color:#fff">Word файлын жіберу</button><button class="btn ghost" id="wordSave">Word файлын жүктеу</button></div>
-  <p class="note" id="wordNote">«Word файлын жіберу» басқанда телефон WhatsApp не Telegram-ды таңдауды ұсынады — мұғалімнің чатын таңдаңыз. Ұсынбаса, файл жүктеледі: оны чатқа 📎 → «Құжат» арқылы тіркеңіз.</p>
- </div>
  <div id="photoStep" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
-  <h3 style="font-size:18px">Дәптер фотосын жіберу</h3>
+  <h3 style="font-size:18px">3-қадам · Дәптер фотосы (бөлек сурет қажет болса)</h3>
   <ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
    <li>Алдымен жоғарыдағы батырмамен есепті жіберіңіз.</li>
    <li>«Фотоны сақтау» батырмасын басыңыз — барлық бет аты-жөніңіз жазылған бір суретке жиналады.</li>
