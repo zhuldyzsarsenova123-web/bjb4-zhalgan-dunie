@@ -218,10 +218,10 @@ tfoot td{font-weight:700;border:0;font-size:17px}
 <section class="card" id="result" aria-live="polite">
  <div class="score">
   <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .9s ease"/></svg><div><span><b id="total">0</b><small>10 балдан</small></span></div></div>
-  <div><span class="lvl" id="lvl"></span><h2 style="font-size:clamp(22px,3.5vw,30px)" id="verdict"></h2><p style="margin:8px 0 0;color:var(--mute);font-size:14px">Тексеру кілт сөздер мен құрылым бойынша автоматты жүргізіледі. Соңғы бағаны мұғалім бекітеді.</p></div>
+  <div><span class="lvl" id="lvl"></span><h2 style="font-size:clamp(22px,3.5vw,30px)" id="verdict"></h2><p style="margin:8px 0 0;color:var(--mute);font-size:14px">Балл КМЖ дескрипторы бойынша қойылады; сауаттылық қателері қатемен жұмыста көрсетіледі. Тексеру автоматты; соңғы бағаны мұғалім бекітеді.</p></div>
  </div>
  <h3 style="font-size:19px;margin:26px 0 8px">Дескриптор бойынша балл</h3>
- <table class="stack"><thead><tr><th>№</th><th>Дескриптор — білім алушы</th><th style="text-align:right">Балл</th></tr></thead><tbody id="desc"></tbody><tfoot><tr><td></td><td>Барлығы</td><td class="n" id="total2"></td></tr></tfoot></table>
+ <table class="stack"><thead><tr><th>№</th><th>Дескриптор — білім алушы</th><th style="text-align:right">Балл</th></tr></thead><tbody id="desc"></tbody><tfoot><tr><td></td><td>Барлығы · баға</td><td class="n" id="total2"></td></tr><tr><td></td><td id="dedL" style="font-weight:400;font-size:14px;color:var(--mute)" colspan="2"></td></tr></tfoot></table>
 </section>
 
 <style>
@@ -333,6 +333,8 @@ const K={
 const DICT={'ушін':'үшін','ушин':'үшін','үшын':'үшін','шыгарма':'шығарма','шыгармада':'шығармада','шыгарманың':'шығарманың','кейипкер':'кейіпкер','кейпкер':'кейіпкер','кейіпкр':'кейіпкер','тагдыр':'тағдыр','тағдир':'тағдыр','менин':'менің','менын':'менің','озинин':'өзінің','озінің':'өзінің','адамгершилик':'адамгершілік','адамгершілик':'адамгершілік','қогам':'қоғам','когам':'қоғам','қогамның':'қоғамның','жалгыз':'жалғыз','жалғиз':'жалғыз','әділетсиз':'әділетсіз','кеңестик':'кеңестік','тәуелсиздик':'тәуелсіздік','тауелсіздік':'тәуелсіздік','тәуелсіздик':'тәуелсіздік','автордын':'автордың','мәселени':'мәселені','мaселе':'мәселе','маселе':'мәселе','себеби':'себебі','өйткени':'өйткені','ойткені':'өйткені','сондыктан':'сондықтан','қазырғы':'қазіргі','казіргі':'қазіргі','кәзіргі':'қазіргі','кәзір':'қазір','ғаламдык':'ғаламдық','галамдық':'ғаламдық','ессе':'эссе','жалган':'жалған','дуние':'дүние','дүния':'дүние','өмир':'өмір','омір':'өмір','адамнын':'адамның','халыктың':'халықтың','халык':'халық','ұлттык':'ұлттық','уақит':'уақыт','уакыт':'уақыт','бирақ':'бірақ','бирак':'бірақ','бірак':'бірақ','мысали':'мысалы','біріншиден':'біріншіден','екіншиден':'екіншіден','жане':'және','жəне':'және','рухани':null,'руханиат':'руханият','едигe':'Едіге','идеге':'Едіге','едыге':'Едіге','ойымшa':'ойымша','ойымша':null,'пикірім':'пікірім','пікирім':'пікірім','заманнын':'заманның','романнын':'романның','шығармадағы':null,'күрескен':null,'күресті':null,'курес':'күрес','күресу':null,'тауелсіз':'тәуелсіз','рухтын':'рухтың','жаннын':'жанның','азыгы':'азығы','хайуанан':'хайуаннан'};
 const NAMES=['едіге','елубай','смағұл','қазақстан','алаш'];
 const KZ=/[әғқңөұүһі]/i;
+const mark5=b=>b>=9?5:b>=7?4:b>=5?3:2;
+const dedTxt=R=>'Сауаттылық: '+R.litErr+' қате (баллға әсер етпейді, қатемен жұмыста көрсетілген)';
 const paras=t=>t.split(/\n+/).filter(s=>s.trim()).length;
 const sents=t=>(t.match(/[^.!?…]+(?:[.!?…]+[»"”)]*|$)/g)||[]).map(s=>s.trim()).filter(s=>words(s).length>0);
 const has=(s,list)=>hits(s,list).length>0;
@@ -450,7 +452,9 @@ function grade(){
  if(cp3>=3)tip(task,'3-тапсырма: үзінді көшіріліп берілген — дәйексөзді қысқа келтіріп, өз ойыңызды көбірек жазыңыз.','w');
  [[a1,1],[a2,2],[a3,3]].forEach(([a,n])=>{if(!a)tip(task,n+'-тапсырма орындалмаған.')});
  const lit=[[a1,'1-тапсырма'],[a2,'2-тапсырма'],[a3,'3-тапсырма']].map(([t,l])=>({t,l,...literacy(t,l)}));
- return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3],p3:paras(a3),es:essayCheck(a3)};
+ const raw=D.reduce((x,y)=>x+y.s,0),litErr=lit.reduce((a,x)=>a+x.out.filter(e=>e.k!=='w').length,0);
+ const ded=0,total=raw;
+ return {D,idea,task,lit,raw,litErr,ded,total,mark:mark5(total),w:[w1,w2,w3],p3:paras(a3),es:essayCheck(a3)};
 }
 
 /* уақыт, сақтау, бақылау */
@@ -567,7 +571,7 @@ const TASKTXT={
 /* нәтиже */
 function render(R){
  $('result').style.display='block';$('errors').style.display='block';$('send').style.display='block';
- $('total').textContent=R.total;$('total2').textContent=R.total+' / 10';
+ $('total').textContent=R.total;$('total2').textContent=R.total+' / 10 · «'+R.mark+'»';$('dedL').textContent=dedTxt(R);
  $('arc').setAttribute('stroke-dasharray',(R.total/10*326.7).toFixed(1)+' 400');
  const L=R.total>=9?['Жоғары деңгей','var(--okbg)','var(--ok)','Тамаша! Жұмыс талапқа толық сай.']:R.total>=6?['Орта деңгей','var(--warnbg)','var(--warn)','Жақсы жұмыс, бірақ толықтыратын тұстар бар.']:['Төмен деңгей','var(--redbg)','var(--red)','Жұмысты қатемен жұмыс бойынша түзетіңіз.'];
  const lv=$('lvl');lv.textContent=L[0];lv.style.background=L[1];lv.style.color=L[2];$('verdict').textContent=L[3];
@@ -602,9 +606,9 @@ function report(R){
  const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
  const ty=typingSummary();
  const mode=viol.length?'⚠️ БҰЗУШЫЛЫҚ: платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). Жұмыс бұғатталды.':'✅ Платформадан шықпады';
- return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Күні (оқушы жазды): '+$('sDate').value.trim(),'Сабақ коды: '+(store.get('bjb4_code')||'—'),'Нәтиже: '+R.total+' / 10','Уақыт: '+mins+' мин','',
+ return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Күні (оқушы жазды): '+$('sDate').value.trim(),'Сабақ коды: '+(store.get('bjb4_code')||'—'),'Нәтиже: '+R.total+' / 10 · баға «'+R.mark+'»','Уақыт: '+mins+' мин','',
  '— Академиялық адалдық —','Платформадан шығу: '+mode,'Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ'),'Адалдық уәдесі: қабылданды','Жазу барысы'+(ty.flags?' (⚠️ '+ty.flags+' күдікті сәт)':' (күдікті сәт жоқ)')+':',...ty.lines.map(l=>'• '+l),'Дәптер фотосы: '+(shots.length?shots.length+' бет':'жоқ'),'',
- '— Дескрипторлар —',...R.D.map(d=>`${d.n}) ${d.d}: ${d.s}/${d.max}`),'Барлығы: '+R.total+' / 10','',
+ '— Дескрипторлар —',...R.D.map(d=>`${d.n}) ${d.d}: ${d.s}/${d.max}`),'Барлығы: '+R.total+' / 10 · баға «'+R.mark+'»',dedTxt(R),'',
  '— Қатемен жұмыс —','Сауаттылық (орфография, тыныс белгі): '+litN+' ескерту',...R.lit.flatMap(x=>x.out.map(e=>`• ${x.l}: ${e.msg}${e.frag?' («'+e.frag+'»'+(e.fix?' → '+e.fix:'')+')':''}`)),
  'Идея: '+(R.idea.length?R.idea.length+' ескерту':'толық ашылған'),...R.idea.map(e=>'• '+e.msg),
  'Тапсырманы орындау: '+(R.task.length?R.task.length+' ескерту':'толық орындалған'),...R.task.map(e=>'• '+e.msg),'',
@@ -703,11 +707,12 @@ async function buildDocx(){
  b+=wp(wr('11 «Ә» сынып · Қазақ әдебиеті · БЖБ №4',{sz:11,c:'5B6A66'}),{al:'center',after:40});
  b+=wp(wr('«Пайым мен парасат» бөлімі бойынша жиынтық бағалау',{b:true,sz:16}),{al:'center',after:40});
  b+=wp(wr('С. Елубай, «Жалған дүние» романы',{i:true,sz:12}),{al:'center',after:200});
- b+=wtable([['Оқушы','Сынып','Күні','Сабақ коды','Уақыт','Нәтиже'],[n,cl,$('sDate').value.trim(),store.get('bjb4_code')||'—',mins+' мин',R.total+' / 10 · '+lvl]],[2400,1100,1500,1300,1000,2000]);
+ b+=wtable([['Оқушы','Сынып','Күні','Сабақ коды','Уақыт','Нәтиже'],[n,cl,$('sDate').value.trim(),store.get('bjb4_code')||'—',mins+' мин',R.total+' / 10 · «'+R.mark+'»']],[2400,1100,1500,1300,1000,2000]);
  b+=wp(wr('Академиялық адалдық: ',{b:true})+wr(viol.length?'БҰЗУШЫЛЫҚ — платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). Жұмыс бұғатталды.':'бұзушылық жоқ — оқушы платформадан шықпады.',{c:viol.length?'C4262E':'1D7A4A'})+wr(' Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ')+'.'),{after:160});
  {const ty=typingSummary();b+=wp(wr('Адалдық уәдесі: ',{b:true})+wr('қабылданды. ')+wr('Жазу барысы: ',{b:true})+wr(ty.flags?ty.flags+' күдікті сәт тіркелді':'күдікті сәт жоқ',{c:ty.flags?'C4262E':'1D7A4A'}),{after:40});ty.lines.forEach(l=>b+=wp(wr('• '+l,{sz:10}),{after:20}));b+=wp('',{after:100})}
  b+=wh('Бағалау критерийі және дескрипторлар');
- b+=wtable([['№','Дескриптор — білім алушы','Балл'],...R.D.map(d=>[String(d.n),d.d,d.s+' / '+d.max]),['','Барлығы',R.total+' / 10']],[700,7100,1500]);
+ b+=wtable([['№','Дескриптор — білім алушы','Балл'],...R.D.map(d=>[String(d.n),d.d,d.s+' / '+d.max]),['','Барлығы · баға',R.total+' / 10 · «'+R.mark+'»']],[700,7100,1500]);
+ b+=wp(wr(dedTxt(R),{i:true,sz:9,c:'5B6A66'}),{after:120});
  const task=(t,q,lines,extra)=>{b+=wh(t);q.split('\n').forEach(x=>b+=wp(wr(x,{i:true,sz:11,c:'5B6A66'}),{after:60}));b+=wp(wr('Оқушының жауабы:',{b:true,sz:11}),{after:40});if(extra)b+=wp(wr(extra,{b:true,sz:11}),{after:60});(lines.length?lines:['(орындалмаған)']).forEach(l=>b+=wp(wr(l),{ind:1,after:80}))};
  task('1-тапсырма',TASKTXT.a1,ans('a1'));
  task('2-тапсырма',TASKTXT.a2,ans('a2'));
