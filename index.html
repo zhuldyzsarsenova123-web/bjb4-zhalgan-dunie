@@ -246,6 +246,13 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
  </div>
 </section>
 
+<section class="card" id="tReset" style="margin-top:24px">
+ <details><summary style="cursor:pointer;font-weight:600;color:var(--mute);min-height:44px;display:flex;align-items:center">Мұғалімге: жұмысты тазалап, қайта бастау</summary>
+  <p class="note">Бұғатталған немесе аяқталған жұмысты осы құрылғыдан өшіріп, жаңа оқушыға (не қайта тапсыруға) ашады. Мұғалімнің PIN-кодын енгізіңіз.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:10px"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN-код"><button class="btn" id="resetBtn" style="background:var(--deep);color:#fff">Тазалау</button></div>
+  <p id="pinErr" style="color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px"></p>
+ </details>
+</section>
 </main>
 
 <div id="lock" role="alertdialog" aria-modal="true" aria-labelledby="lockH">
@@ -255,6 +262,7 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
   <p style="margin:10px 0 0;font-weight:600" id="lockInfo"></p>
   <p style="margin:10px 0 0;color:var(--mute);font-size:15px">Жұмысыңыз сол күйінде тексеріледі және мұғалімге «бұзушылық» белгісімен жіберіледі.</p>
   <button class="btn" id="lockSend" style="background:var(--red);color:#fff;margin-top:16px;width:100%">Нәтижені көру және мұғалімге жіберу</button>
+  <button class="btn" id="lockT" style="background:transparent;color:var(--mute);margin-top:6px;width:100%;font-weight:600">Мұғалімге: PIN-кодпен тазалау</button>
  </div>
 </div>
 
@@ -417,6 +425,10 @@ $('startBtn').onclick=()=>{
  applyState();tick();document.querySelector('.task').scrollIntoView({behavior:'smooth'});
 };
 $('lockSend').onclick=()=>{finish()};
+$('lockT').onclick=()=>{$('lock').classList.remove('on');const d=$('tReset').querySelector('details');d.open=true;$('tReset').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('pin').focus(),400)};
+const hsh=s=>[...s].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
+$('resetBtn').onclick=()=>{if(hsh($('pin').value.trim())!==2088441055){$('pinErr').textContent='PIN-код қате.';return}
+ state='idle';Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
 counts();
 if(tries)$('tries').textContent='Тексеру саны: '+tries;
 
