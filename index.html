@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>БЖБ №4 — «Жалған дүние»</title>
+<meta name="claude:search" content="Қазақ әдебиетінен 11-сыныпқа арналған бөлім бойынша жиынтық бағалау (БЖБ) платформасы. Оқушы үш тапсырманы орындап, жұмысын автоматты тексертеді: 10 балдық дескриптор, қатемен жұмыс (сауаттылық, идея, тапсырманы орындау). Нәтижені WhatsApp не Telegram арқылы мұғалімге жібереді. Қызыл қаламмен тексерілген дәптер тәрізді премиум дизайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Noto+Sans:wght@400;600;700&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: мұқият, сенімді, мұғалімнің тексеру парағы — сабырлы, нақты
+   IDEA: қызыл қаламмен тексерілген емтихан парағы — жауап, белгі, балл
+   PICTURE: жоғарыда 10 балдық шкала + тапсырма парақтары; нәтижеде қызыл белгілі мәтін
+   COLOUR and TYPE: терең сия-жасыл фон, ақ қағаз, қызыл қалам акценті; Rubik + Noto Sans + PT Serif (үзінді)
+   LAYOUT: бір баған, сия түсті бас бөлім, қағаз-карталар, нәтиже, жіберу */
+:root{color-scheme:light dark;--bg:light-dark(#eef1ee,#0d1614);--paper:light-dark(#ffffff,#16211e);--ink:light-dark(#14201d,#e8efec);--mute:light-dark(#5b6a66,#9fb0ab);--line:light-dark(#d9e1de,#2a3834);--deep:#0f3b33;--deep2:#155246;--red:light-dark(#c4262e,#ff6b6f);--redbg:light-dark(#fde9e9,#3a1a1c);--ok:light-dark(#1d7a4a,#5fd39a);--okbg:light-dark(#e3f4ea,#123224);--warn:light-dark(#a15c00,#f0b45a);--warnbg:light-dark(#fff3dd,#33260f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,"Noto Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
+button,input,textarea{font:inherit}
+input,textarea{width:100%;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--red) 55%,transparent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:0;font-weight:700;cursor:pointer;text-decoration:none;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#eaf4f0;padding:28px 0 90px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;margin-bottom:16px}
+.meta span{background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px}
+.top h1{font-size:clamp(30px,5vw,46px);color:#fff}
+.top p.sub{margin:10px 0 0;color:#bfd6cf;font-size:17px}
+.obj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.obj div{background:var(--deep2);border-radius:12px;padding:12px 14px;font-size:14px}
+.obj b{display:block;color:#fff;font-family:Rubik;font-weight:500;font-size:13px;opacity:.75;margin-bottom:2px}
+@media(max-width:640px){.obj{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 30px -18px rgba(0,0,0,.35);margin-bottom:18px}
+.lift{margin-top:-64px}
+.who{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--mute)}
+.timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
+.timer strong{font-family:Rubik;font-size:22px;font-variant-numeric:tabular-nums}
+.timer.low strong{color:var(--red)}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div class="meta"><span>11 «Ә» сынып</span><span>Қазақ әдебиеті</span><span>БЖБ №4</span><span>10.12.2026</span></div>
+  <h1>«Пайым мен парасат» бөлімі бойынша жиынтық бағалау</h1>
+  <p class="sub">Смағұл Елубай, «Жалған дүние» романы</p>
+  <div class="obj">
+   <div><b>Оқу мақсаты</b>11.2.4.1 — көркем шығармадағы ғаламдық тақырыптарға креативті ой қосып шығармашылық жұмыс (эссе) жазу</div>
+   <div><b>Бағалау критерийі</b>Шығармадағы мәселені ғаламдық деңгейде талдап, көтерілген мәселе бойынша креативті жұмыс жазады</div>
+   <div><b>Ойлау деңгейі · уақыт</b>Жоғары деңгей дағдылары · 20–25 минут · барлығы 10 балл</div>
+  </div>
+ </div>
+</header>
+
+<main class="wrap">
+<section class="card lift">
+ <h2 style="font-size:22px;margin-bottom:14px">Оқушы туралы</h2>
+ <div class="who">
+  <div><label class="l" for="sName">Аты-жөні</label><input id="sName" autocomplete="name" placeholder="Мысалы: Әлиев Нұрсұлтан"></div>
+  <div><label class="l" for="sClass">Сынып</label><input id="sClass" value="11 «Ә»"></div>
+ </div>
+ <div class="timer" id="timerBox"><span>Қалған уақыт (жаза бастағанда қосылады)</span><strong id="timer">25:00</strong></div>
+</section>
+
+<style>
+.task h2{font-size:clamp(20px,3vw,24px);display:flex;gap:12px;align-items:flex-start}
+.task h2 i{font-style:normal;flex:none;width:38px;height:38px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:17px}
+.task .q{margin:12px 0 14px}
+.pts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.pts span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mute)}
+blockquote{margin:0 0 16px;padding:16px 18px;border-left:4px solid var(--red);background:var(--bg);border-radius:0 12px 12px 0;font:italic 17px/1.6 "PT Serif",Georgia,serif}
+textarea{min-height:170px;resize:vertical;line-height:1.6}
+#a3{min-height:280px}
+.wc{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-top:6px}
+.wc b.good{color:var(--ok)}.wc b.bad{color:var(--red)}
+</style>
+<section class="card task">
+ <h2><i>1</i>Шығармада қандай мәселе көтерілген?</h2>
+ <p class="q">Шығармадан кем дегенде <b>2 мысал</b> келтіріңіз.</p>
+ <div class="pts"><span>Мәселені анықтайды — 2 балл</span><span>2 мысал келтіреді — 2 балл</span></div>
+ <textarea id="a1" placeholder="Романда … мәселесі көтерілген. Мысалы, біріншіден … Екіншіден …"></textarea>
+ <div class="wc"><span id="w1">0 сөз</span><span>Кеңес: мысалдарды «біріншіден», «екіншіден» деп бөліңіз</span></div>
+</section>
+
+<section class="card task">
+ <h2><i>2</i>Үзінді арқылы автор қандай астарлы ойды жеткізіп тұр?</h2>
+ <p class="q">Кейіпкердің өмірден түңілу себебін түсіндіріңіз.</p>
+ <blockquote>«...Бұ заман, бұ қоғамның өгей баласы екен Едіге, енді аялдайтын несі қалды?! Бұған кер заман сыртын берген екен, бұл неге сол кер заманға сыртын бермеске?! Едігемен ұстасқан, Едігемен тістескен заман!!! Кер заман!!! Мен жеңілдім! Сен жеңдің! Мен жалғыз да, сен – көпсің. Сен қал! Мен кеттім! Қарамды батырдым. Қош!!! Едігесіз қалғанына бұл қоғам, бұ заман қуанбаса, қуармайтын тәрізді. Жалғызға қашанда жабыла кетуге бейім, ылғи да жалғызды жайпап тастауға бейім, қатыгез де әділетсіз дүние кәзірде тұлан тұтып тұр, бұны тезірек қыр асыра тұрып қарасын батырғысы келетіндей...»</blockquote>
+ <div class="pts"><span>Астарлы ойды анықтайды — 1 балл</span><span>Себебін түсіндіреді — 1 балл</span></div>
+ <textarea id="a2" placeholder="Автор бұл үзінді арқылы … деген астарлы ойды жеткізеді. Едігенің өмірден түңілуінің себебі — …, өйткені …"></textarea>
+ <div class="wc"><span id="w2">0 сөз</span><span>Үзіндіні көшірмей, өз сөзіңізбен жазыңыз</span></div>
+</section>
+
+<section class="card task">
+ <h2><i>3</i>Ғаламдық мәселе және әдеби эссе</h2>
+ <blockquote>«Адамға, ең алдымен, жанның қажеті, рухтың азығы қажет. Соны ұмытқан сәттен бастап, адамның хайуаннан көп айырмасы болмайды».</blockquote>
+ <p class="q">Үзіндіде автор қандай ғаламдық мәселені қозғаған? <b>«Едіге – тағдыр тәлкегіне қарамастан рух тәуелсіздігі үшін күрескен жанкешті адам»</b> тақырыбында әдеби эссе жазыңыз. Сөз көлемі — <b>100–120 сөз</b>.</p>
+ <div class="pts"><span>Ғаламдық мәселені анықтайды — 2 балл</span><span>Тарихи оқиғалармен байланыстырады — 1 балл</span><span>Креативтілік — 1 балл</span></div>
+ <textarea id="a3" placeholder="Тақырып. Кіріспе — ғаламдық мәселе… Негізгі бөлім — Едіге бейнесі, тарихи кезең… Қорытынды — менің ойымша…"></textarea>
+ <div class="wc"><span><b id="w3">0</b> / 100–120 сөз</span><span>Өз пікіріңізді, тарихи кезеңді міндетті түрде қосыңыз</span></div>
+</section>
+
+<style>
+.cam{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:420px){.cam{grid-template-columns:1fr}}
+.cam label{cursor:pointer}
+.cam input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:14px}
+.shot{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot span{position:absolute;left:6px;top:6px;background:var(--deep);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.shot button{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font-size:18px;cursor:pointer}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);font-size:15px;margin-top:14px}
+</style>
+<section class="card" id="nb">
+ <h2 style="font-size:clamp(20px,3vw,24px)">Дәптердегі жұмыстың фотосы</h2>
+ <p class="q" style="margin:8px 0 0">Жұмысты дәптерге жазсаңыз, әр бетін анық, жарықта түсіріңіз. Фото мұғалімге жұмыспен бірге жіберіледі (6 бетке дейін).</p>
+ <div class="cam">
+  <label class="btn" style="background:var(--deep);color:#fff"><input type="file" id="camIn" accept="image/*" capture="environment">Камерамен түсіру</label>
+  <label class="btn ghost" style="border:1.5px solid var(--line);color:var(--ink)"><input type="file" id="galIn" accept="image/*" multiple>Галереядан таңдау</label>
+ </div>
+ <div class="empty" id="noShots">Әзірге фото жоқ. Камера ашылмаса, телефонның камерасымен түсіріп, «Галереядан таңдау» арқылы қосыңыз.</div>
+ <div class="shots" id="shots"></div>
+ <p id="camErr" style="color:var(--red);font-weight:600;margin:8px 0 0;font-size:14px"></p>
+</section>
+
+<section class="card">
+ <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+  <button class="btn" id="checkBtn" style="background:var(--red);color:#fff">Жұмысты тексеру</button>
+  <span style="font-size:14px;color:var(--mute)" id="tries">Жауаптар осы құрылғыда автоматты сақталады</span>
+ </div>
+ <p id="formErr" role="alert" style="color:var(--red);font-weight:600;margin:10px 0 0"></p>
+</section>
+
+<style>
+#result{display:none}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.dial{width:150px;height:150px;position:relative}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:Rubik}
+.dial b{font-size:46px;line-height:1}.dial small{display:block;font-size:14px;color:var(--mute)}
+.lvl{display:inline-block;border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
+@media(max-width:520px){.score{grid-template-columns:1fr;justify-items:center;text-align:center}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:700;font-family:Rubik}
+td .why{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.got{color:var(--ok)}.lost{color:var(--red)}
+tfoot td{font-weight:700;border:0;font-size:17px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-weight:600}.stack td:empty{display:none}tfoot tr{display:flex;justify-content:space-between}tfoot td{padding:10px 0}}
+</style>
+<section class="card" id="result" aria-live="polite">
+ <div class="score">
+  <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .9s ease"/></svg><div><span><b id="total">0</b><small>10 балдан</small></span></div></div>
+  <div><span class="lvl" id="lvl"></span><h2 style="font-size:clamp(22px,3.5vw,30px)" id="verdict"></h2><p style="margin:8px 0 0;color:var(--mute);font-size:14px">Тексеру кілт сөздер мен құрылым бойынша автоматты жүргізіледі. Соңғы бағаны мұғалім бекітеді.</p></div>
+ </div>
+ <h3 style="font-size:19px;margin:26px 0 8px">Дескриптор бойынша балл</h3>
+ <table class="stack"><thead><tr><th>№</th><th>Дескриптор — білім алушы</th><th style="text-align:right">Балл</th></tr></thead><tbody id="desc"></tbody><tfoot><tr><td></td><td>Барлығы</td><td class="n" id="total2"></td></tr></tfoot></table>
+</section>
+
+<style>
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 16px;padding-bottom:2px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.tabs em{font-style:normal;display:inline-block;min-width:22px;margin-left:6px;border-radius:99px;background:var(--red);color:#fff;font-size:12px;padding:1px 6px}
+.err{border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--redbg)}
+.err.w{background:var(--warnbg)}.err.g{background:var(--okbg)}
+.err b{display:block;font-size:14px}.err p{margin:4px 0 0;font-size:15px}
+.err .fix{font-family:"PT Serif",serif}
+.marked{font:17px/1.8 "PT Serif",Georgia,serif;white-space:pre-wrap;background:var(--bg);border-radius:12px;padding:14px 16px;margin:6px 0 14px}
+mark{background:var(--redbg);color:var(--red);border-bottom:2px solid var(--red);border-radius:3px;padding:0 1px}
+.mk-h{font-size:13px;color:var(--mute);font-weight:600}
+</style>
+<section class="card" id="errors" style="display:none">
+ <h2 style="font-size:22px">Қатемен жұмыс</h2>
+ <p style="margin:6px 0 0;color:var(--mute);font-size:15px">Қате қай жерде екені мәтінде қызылмен белгіленген. Түзетіп, қайта тексеруге болады.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div id="tabBody"></div>
+</section>
+
+<style>
+.send h2{font-size:22px}
+.sendrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:520px){.sendrow{grid-template-columns:1fr}}
+.wa{background:#1fa855;color:#fff}.tg{background:#2a9ad6;color:#fff}.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var(--bg);border-radius:12px;padding:12px;max-height:260px;overflow:auto;margin:12px 0 0}
+</style>
+<section class="card send" id="send" style="display:none">
+ <h2>Мұғалімге жіберу</h2>
+ <p class="note" style="margin-top:6px">Мұғаліміңіздің телефон нөмірін енгізіңіз — жұмыс WhatsApp немесе Telegram арқылы жіберіледі.</p>
+ <div style="margin-top:12px"><label class="l" for="tPhone">Мұғалімнің нөмірі</label><input id="tPhone" type="tel" inputmode="tel" placeholder="+7 701 123 45 67"></div>
+ <p id="phOk" style="color:var(--ok);font-weight:600;margin:6px 0 0;font-size:14px"></p><p id="phErr" style="color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px"></p>
+ <div class="sendrow">
+  <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp арқылы жіберу</a>
+  <a class="btn tg" id="tgBtn" href="#" target="_blank" rel="noopener">Telegram арқылы жіберу</a>
+ </div>
+ <div class="sendrow"><button class="btn ghost" id="copyBtn">Есепті көшіру</button><button class="btn ghost" id="showBtn">Есепті көру</button></div>
+ <p class="note" id="sendNote">Telegram мәтінді өзі қоя алмайды: батырманы басқанда есеп көшіріледі, чатқа «Қою» (Paste) жасаңыз.</p>
+ <pre id="rep" hidden></pre>
+ <div id="photoStep" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
+  <h3 style="font-size:18px">Дәптер фотосын жіберу</h3>
+  <ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
+   <li>Алдымен жоғарыдағы батырмамен есепті жіберіңіз.</li>
+   <li>«Фотоны сақтау» батырмасын басыңыз — барлық бет аты-жөніңіз жазылған бір суретке жиналады.</li>
+   <li>Мұғалімнің чатында 📎 → «Галерея» / «Файл» арқылы сол суретті жіберіңіз.</li>
+  </ol>
+  <div class="sendrow"><button class="btn" id="saveImg" style="background:var(--red);color:#fff">Фотоны сақтау</button><button class="btn ghost" id="prevImg">Суретті көру</button></div>
+  <p class="note" id="imgNote"></p>
+  <img id="sheet" alt="Дәптер фотосы — мұғалімге жіберілетін сурет" hidden style="width:100%;border-radius:12px;border:1px solid var(--line);margin-top:12px">
+ </div>
+</section>
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const words=t=>(t.match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіЭэ0-9-]+/g)||[]);
+const low=t=>' '+t.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”„.,!?;:()–—\n]/g,' ').replace(/\s+/g,' ')+' ';
+const hits=(t,list)=>{const L=low(t);return list.filter(s=>L.includes(' '+s)||(s.includes(' ')&&L.includes(s)))};
+const EX2="Бұ заман, бұ қоғамның өгей баласы екен Едіге, енді аялдайтын несі қалды?! Бұған кер заман сыртын берген екен, бұл неге сол кер заманға сыртын бермеске?! Едігемен ұстасқан, Едігемен тістескен заман!!! Кер заман!!! Мен жеңілдім! Сен жеңдің! Мен жалғыз да, сен – көпсің. Сен қал! Мен кеттім! Қарамды батырдым. Қош!!! Едігесіз қалғанына бұл қоғам, бұ заман қуанбаса, қуармайтын тәрізді. Жалғызға қашанда жабыла кетуге бейім, ылғи да жалғызды жайпап тастауға бейім, қатыгез де әділетсіз дүние кәзірде тұлан тұтып тұр, бұны тезірек қыр асыра тұрып қарасын батырғысы келетіндей";
+const EX3="Адамға, ең алдымен, жанның қажеті, рухтың азығы қажет. Соны ұмытқан сәттен бастап, адамның хайуаннан көп айырмасы болмайды";
+
+/* кілт сөздер (түбір бойынша) */
+const K={
+ prob:['рух','руха','жалғыз','әділетсіз','адамгерш','құндылы','қоғам','тоғышар','мәңгүрт','ұлт','ана тіл','дәстүр','намыс','ождан','ар-ож','парасат','пайым','имандылы','мансап','байлық','пайдакүнем','нарық','азғын','жатсын','тәуелсіз','тағдыр','зиялы','шындық','жалған','сатқын','опасыз','мейірім','қатыгез','өзімшіл','дүниеқор','азаматт','отбасы','тұлға','бостанд'],
+ exm:['мысал','мәселен','айталық','біріншіден','екіншіден','үшіншіден','эпизод','көрініс','бірінші','екінші','тағы бір','сондай-ақ','сонымен қатар'],
+ hid:['жалғыз','өгей','қоғам','заман','кер заман','әділетсіз','қатыгез','көпшілік','көп ','жеңіл','күрес','түсінбе','қабылдама','орын жоқ','тұлға','шындық','символ','жат','қарсы','ымыра','бағынба','ақиқат','тоғышар','астар'],
+ cause:['себеб','себебі','өйткені','себепті','сондықтан','салдар','әсерінен','кесірінен','салдарынан','болғандықтан'],
+ rsn:['жалғыз','қоғам','заман','түсінбе','қабылдама','әділетсіз','жат','сатқын','опасыз','қорл','күйзел','түңіл','үмітсіз','мұрат','арман','өгей','қатыгез','жеңіл','шаршады','қолдау','тірек','қуғын'],
+ glob:['рух','жан','азық','хайуан','материал','тұтын','пайда','адамгерш','құндылы','ізгілік','мәдениет','имандылы','адамзат','ғалам','әлем','бүкіл','дүниеқор','мешеу','жаһан'],
+ hist:['тарих','кеңес','кср','одақ','тоталитар','қайта құру','нарық','тоқсаныншы','90-','1990','1991','1986','желтоқсан','тәуелсіздік','алаш','репрессия','сүргін','ашаршылық','1937','1932','отар','империя','соғыс','ыдырау','дағдарыс','ауыр кезең','өтпелі кезең','саяси'],
+ own:['менің ойымша','меніңше','пікірімше','менің пікірім','ойлаймын','санаймын','сенемін','түйін','қорыта','менің түсінігім','мен үшін','біз ','бізге','бүгінгі','қазіргі','жастар'],
+ fig:['сияқты','секілді','тәрізді','іспетті','сынды','тәріздес','бейне','шыңдал','жалын','шам','жарық','от ','тау ','дауыл','мұнара','қыран','жол']
+};
+/* жиі кездесетін емле қателері */
+const DICT={'ушін':'үшін','ушин':'үшін','үшын':'үшін','шыгарма':'шығарма','шыгармада':'шығармада','шыгарманың':'шығарманың','кейипкер':'кейіпкер','кейпкер':'кейіпкер','кейіпкр':'кейіпкер','тагдыр':'тағдыр','тағдир':'тағдыр','менин':'менің','менын':'менің','озинин':'өзінің','озінің':'өзінің','адамгершилик':'адамгершілік','адамгершілик':'адамгершілік','қогам':'қоғам','когам':'қоғам','қогамның':'қоғамның','жалгыз':'жалғыз','жалғиз':'жалғыз','әділетсиз':'әділетсіз','кеңестик':'кеңестік','тәуелсиздик':'тәуелсіздік','тауелсіздік':'тәуелсіздік','тәуелсіздик':'тәуелсіздік','автордын':'автордың','мәселени':'мәселені','мaселе':'мәселе','маселе':'мәселе','себеби':'себебі','өйткени':'өйткені','ойткені':'өйткені','сондыктан':'сондықтан','қазырғы':'қазіргі','казіргі':'қазіргі','кәзіргі':'қазіргі','кәзір':'қазір','ғаламдык':'ғаламдық','галамдық':'ғаламдық','ессе':'эссе','жалган':'жалған','дуние':'дүние','дүния':'дүние','өмир':'өмір','омір':'өмір','адамнын':'адамның','халыктың':'халықтың','халык':'халық','ұлттык':'ұлттық','уақит':'уақыт','уакыт':'уақыт','бирақ':'бірақ','бирак':'бірақ','бірак':'бірақ','мысали':'мысалы','біріншиден':'біріншіден','екіншиден':'екіншіден','жане':'және','жəне':'және','рухани':null,'руханиат':'руханият','едигe':'Едіге','идеге':'Едіге','едыге':'Едіге','ойымшa':'ойымша','ойымша':null,'пикірім':'пікірім','пікирім':'пікірім','заманнын':'заманның','романнын':'романның','шығармадағы':null,'күрескен':null,'күресті':null,'курес':'күрес','күресу':null,'тауелсіз':'тәуелсіз','рухтын':'рухтың','жаннын':'жанның','азыгы':'азығы','хайуанан':'хайуаннан'};
+const NAMES=['едіге','елубай','смағұл','қазақстан','алаш'];
+const KZ=/[әғқңөұүһі]/i;
+
+function literacy(t,label){
+ const out=[],spans=[];
+ if(!t.trim())return {out,spans};
+ const add=(s,e,msg,fix)=>{spans.push([s,e]);out.push({k:'r',t:label,msg,fix,frag:t.slice(s,e)})};
+ let m;
+ const rw=/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіə]+/g;
+ let prev='',prevEnd=0;
+ while(m=rw.exec(t)){
+  const w=m[0],s=m.index,e=s+w.length,lw=w.toLowerCase();
+  if(/[A-Za-zə]/.test(w)&&/[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі]/.test(w)){add(s,e,'Сөзде латын әрпі араласқан (пернетақта ауысып кеткен).',w.replace(/i/g,'і').replace(/I/g,'І').replace(/ə/g,'ә'));}
+  else if(/ə/.test(w)){add(s,e,'«ə» (латын) әрпінің орнына қазақтың «ә» әрпін жазыңыз.',w.replace(/ə/g,'ә'));}
+  else if(DICT[lw]){add(s,e,'Емле қатесі.',DICT[lw]);}
+  else if(NAMES.includes(lw)&&w[0]===w[0].toLowerCase()){add(s,e,'Жалқы есім бас әріппен жазылады.',w[0].toUpperCase()+w.slice(1));}
+  if(prev&&prev===lw&&/^\s+$/.test(t.slice(prevEnd,s))&&lw.length>1)add(s,e,'Сөз қайталанып кеткен.','біреуін алып тастаңыз');
+  prev=lw;prevEnd=e;
+ }
+ const re=[[/(^|[.!?…]\s+)([а-яәғқңөұүһі])/g,'Сөйлем бас әріппен басталуы керек.',x=>x.toUpperCase(),2],[/[,.;:!?](?=[А-Яа-яӘәҒғҚқҢңӨөҰұҮүҺһІі])/g,'Тыныс белгіден кейін бос орын қалдырыңыз.',x=>x+' ',0],[/\s+[,.;:!?]/g,'Тыныс белгінің алдында бос орын болмайды.',x=>x.trim(),0],[/ {2,}/g,'Артық бос орын.',()=>' ',0],[/"[^"]*"/g,'Дәйексөзді «...» тырнақшасымен жазыңыз.',x=>'«'+x.slice(1,-1)+'»',0]];
+ for(const[r,msg,fx,g]of re){r.lastIndex=0;while(m=r.exec(t)){const off=g?m.index+m[1].length:m.index;const frag=g?m[2]:m[0];if(!frag.length){r.lastIndex++;continue}add(off,off+frag.length,msg,fx(frag))}}
+ if(!/[.!?…»)]\s*$/.test(t.trim()))out.push({k:'r',t:label,msg:'Соңғы сөйлем тыныс белгісіз аяқталған.',fix:'соңына нүкте қойыңыз'});
+ const ws=words(t);
+ if(ws.length>25&&!KZ.test(t))out.push({k:'r',t:label,msg:'Мәтінде қазақтың төл әріптері (ә, ғ, қ, ң, ө, ұ, ү, һ, і) мүлде жоқ. Қазақша пернетақтаны қосыңыз.',fix:''});
+ t.split(/(?<=[.!?…])\s+/).forEach(s=>{if(words(s).length>35)out.push({k:'w',t:label,msg:'Сөйлем тым ұзын ('+words(s).length+' сөз) — екі-үш сөйлемге бөліңіз.',fix:'',frag:s.slice(0,60)+'…'})});
+ return {out,spans};
+}
+function copied(a,ex){const L=low(a),E=low(ex).trim().split(' ');let c=0;for(let i=0;i+5<=E.length;i++){if(L.includes(' '+E.slice(i,i+5).join(' ')+' '))c++}return c}
+
+function grade(){
+ const a1=$('a1').value.trim(),a2=$('a2').value.trim(),a3=$('a3').value.trim();
+ const w1=words(a1).length,w2=words(a2).length,w3=words(a3).length;
+ const D=[],idea=[],task=[];
+ const tip=(arr,txt,kind='r')=>arr.push({k:kind,msg:txt});
+ // 1
+ const p=hits(a1,K.prob);let s=0;
+ if(p.length>=2&&w1>=15)s=2;else if(p.length>=1&&w1>=6)s=1;
+ D.push({n:1,d:'шығармада көтерілген мәселені анықтайды',max:2,s,why:p.length?'Табылған ұғымдар: '+p.slice(0,5).join(', '):'Мәселе аталмаған'});
+ if(s<2)tip(idea,'1-тапсырма: мәселе нақты аталмаған немесе тым жалпы. Мәселені ұғыммен атаңыз: мысалы, рухани құндылықтардың жоғалуы, тұлға мен қоғам қайшылығы, жалғыздық, әділетсіздік, ұлттық болмыстан айырылу.');
+ const q=(a1.match(/«[^»]{6,}»/g)||[]).length,ex=hits(a1,K.exm).length+(a1.match(/(^|\n)\s*\d[.)]/g)||[]).length;
+ const nEx=Math.max(q,ex);s=nEx>=2&&w1>=25?2:(nEx>=1||w1>=30?1:0);
+ D.push({n:1,d:'шығармадан 2 мысал келтіреді',max:2,s,why:'Анықталған мысал белгілері: '+nEx});
+ if(s<2)tip(task,'1-тапсырма: кемінде 2 мысал керек. Әр мысалды «Біріншіден…», «Екіншіден…» деп бөліп, романнан нақты эпизод немесе «дәйексөз» келтіріңіз.');
+ // 2
+ const cp2=copied(a2,EX2),own2=w2-cp2*2;
+ const h=hits(a2,K.hid);s=(h.length>=2&&w2>=12&&own2>=10)?1:0;
+ D.push({n:2,d:'үзіндідегі астарлы ойды анықтайды',max:1,s,why:h.length?'Табылғаны: '+h.slice(0,4).join(', '):'Астарлы ой ашылмаған'});
+ if(!s)tip(idea,'2-тапсырма: астарлы ой ашылмаған. Үзіндідегі «өгей бала», «кер заман», «мен жалғыз — сен көпсің» бейнелері нені білдіретінін түсіндіріңіз (тұлға мен әділетсіз қоғамның тартысы).');
+ const c=hits(a2,K.cause),r=hits(a2,K.rsn);s=(c.length&&r.length&&own2>=10)?1:0;
+ D.push({n:2,d:'кейіпкердің өмірден түңілу себебін түсіндіреді',max:1,s,why:c.length?'Себеп-салдар байланысы бар':'«себебі», «өйткені» сияқты түсіндіру жоқ'});
+ if(!s)tip(task,'2-тапсырма: түңілудің себебі түсіндірілмеген. «Едіге өмірден түңілді, өйткені …» деп себеп-салдарды көрсетіңіз.');
+ if(cp2>=3)tip(task,'2-тапсырма: жауаптың бір бөлігі үзіндіден көшірілген. Түсіндіруді өз сөзіңізбен жазыңыз.','w');
+ // 3
+ const cp3=copied(a3,EX3);
+ const g=hits(a3,K.glob);s=g.length>=3&&w3>=40?2:(g.length>=1&&w3>=15?1:0);
+ D.push({n:3,d:'үзіндідегі ғаламдық мәселені анықтайды',max:2,s,why:g.length?'Табылғаны: '+g.slice(0,5).join(', '):'Ғаламдық мәселе аталмаған'});
+ if(s<2)tip(idea,'3-тапсырма: ғаламдық мәселе толық ашылмаған. Үзіндінің идеясы — рухани азықтан айырылған адам мен қоғамның азуы, материалдық құндылықтың рухани құндылықтан басым түсуі; бұл бүкіл адамзатқа ортақ мәселе екенін көрсетіңіз.');
+ const hi=hits(a3,K.hist);s=hi.length&&w3>=30?1:0;
+ D.push({n:3,d:'Едіге бейнесін тарихи оқиғалармен байланыстырады',max:1,s,why:hi.length?'Табылғаны: '+hi.slice(0,3).join(', '):'Тарихи кезең аталмаған'});
+ if(!s)tip(idea,'3-тапсырма: Едіге бейнесі тарихи оқиғамен байланыстырылмаған. Кеңес дәуірі, қайта құру, 90-жылдардағы нарық пен дағдарыс, тәуелсіздік кезеңі сияқты тарихи жағдаймен байланыстырыңыз.');
+ const o=hits(a3,K.own),f=hits(a3,K.fig).length+(a3.match(/\?/g)||[]).length;s=(o.length&&f&&w3>=60)?1:0;
+ D.push({n:3,d:'өз пікірін білдіруде креативтілік танытады',max:1,s,why:o.length?'Жеке пікір бар'+(f?', бейнелі тіл бар':', бейнелі тіл жоқ'):'Жеке пікір білдірілмеген'});
+ if(!s)tip(idea,'3-тапсырма: жеке пікір мен креативтілік жеткіліксіз. «Менің ойымша…» деп өз көзқарасыңызды айтып, теңеу (сияқты, секілді), риторикалық сұрақ, бүгінгі өмірмен байланыс қосыңыз.');
+ if(w3&&(w3<100||w3>120))tip(task,'3-тапсырма: эссе көлемі '+w3+' сөз. Талап — 100–120 сөз. '+(w3<100?(100-w3)+' сөз қосыңыз.':(w3-120)+' сөз қысқартыңыз.'));
+ if(w3&&!/едіге/i.test(a3))tip(task,'3-тапсырма: эссе тақырыбы Едіге туралы, бірақ кейіпкердің есімі аталмаған.');
+ if(w3>=40&&!/\n/.test(a3))tip(task,'3-тапсырма: эссе құрылымы (кіріспе — негізгі бөлім — қорытынды) абзацтарға бөлінбеген.','w');
+ if(cp3>=3)tip(task,'3-тапсырма: үзінді көшіріліп берілген — дәйексөзді қысқа келтіріп, өз ойыңызды көбірек жазыңыз.','w');
+ [[a1,1],[a2,2],[a3,3]].forEach(([a,n])=>{if(!a)tip(task,n+'-тапсырма орындалмаған.')});
+ const lit=[[a1,'1-тапсырма'],[a2,'2-тапсырма'],[a3,'3-тапсырма']].map(([t,l])=>({t,l,...literacy(t,l)}));
+ return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3]};
+}
+
+/* уақыт, сақтау */
+let start=+store.get('bjb4_start')||0,tries=+store.get('bjb4_tries')||0,last=null;
+const tick=()=>{if(!start)return;const left=25*60-Math.floor((Date.now()-start)/1000);const v=Math.max(0,left);$('timer').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('timerBox').classList.toggle('low',v<300);if(left<=0)$('timerBox').firstElementChild.textContent='Уақыт аяқталды — жұмысты тексеріп, жіберіңіз'};
+setInterval(tick,1000);tick();
+['sName','sClass','a1','a2','a3'].forEach(id=>{const v=store.get('bjb4_'+id);if(v!==null&&v!=='')$(id).value=v;$(id).addEventListener('input',()=>{store.set('bjb4_'+id,$(id).value);if(/^a/.test(id)&&!start){start=Date.now();store.set('bjb4_start',start)}counts()})});
+function counts(){const w=[1,2,3].map(i=>words($('a'+i).value).length);$('w1').textContent=w[0]+' сөз';$('w2').textContent=w[1]+' сөз';const b=$('w3');b.textContent=w[2];b.className=w[2]>=100&&w[2]<=120?'good':(w[2]?'bad':'')}
+counts();
+if(tries)$('tries').textContent='Тексеру саны: '+tries;
+
+/* нәтиже */
+function render(R){
+ $('result').style.display='block';$('errors').style.display='block';$('send').style.display='block';
+ $('total').textContent=R.total;$('total2').textContent=R.total+' / 10';
+ $('arc').setAttribute('stroke-dasharray',(R.total/10*326.7).toFixed(1)+' 400');
+ const L=R.total>=9?['Жоғары деңгей','var(--okbg)','var(--ok)','Тамаша! Жұмыс талапқа толық сай.']:R.total>=6?['Орта деңгей','var(--warnbg)','var(--warn)','Жақсы жұмыс, бірақ толықтыратын тұстар бар.']:['Төмен деңгей','var(--redbg)','var(--red)','Жұмысты қатемен жұмыс бойынша түзетіңіз.'];
+ const lv=$('lvl');lv.textContent=L[0];lv.style.background=L[1];lv.style.color=L[2];$('verdict').textContent=L[3];
+ $('desc').innerHTML=R.D.map(d=>`<tr><td>${d.n}</td><td>${esc(d.d)}<span class="why">${esc(d.why)}</span></td><td class="n ${d.s===d.max?'got':'lost'}">${d.s} / ${d.max}</td></tr>`).join('');
+ const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
+ const tabs=[['lit','Сауаттылық',litN],['idea','Идея',R.idea.length],['task','Тапсырманы орындау',R.task.length]];
+ $('tabs').innerHTML=tabs.map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-t="${t[0]}">${t[1]}${t[2]?`<em>${t[2]}</em>`:''}</button>`).join('');
+ const show=k=>{[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$('tabBody').innerHTML=k==='lit'?litHTML(R):listHTML(R[k],k)};
+ $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
+ show('lit');
+}
+function markText(t,spans){spans=spans.slice().sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const[s,e]of spans){if(s<p)continue;o+=esc(t.slice(p,s))+'<mark>'+esc(t.slice(s,e)||' ')+'</mark>';p=e}return o+esc(t.slice(p))}
+function litHTML(R){
+ let h='';
+ R.lit.forEach(x=>{if(!x.t)return;h+=`<p class="mk-h">${x.l} — ${x.out.length?x.out.length+' ескерту':'қате табылмады'}</p>`;if(x.spans.length)h+=`<div class="marked">${markText(x.t,x.spans)}</div>`;h+=x.out.map(e=>`<div class="err ${e.k==='w'?'w':''}"><b>${esc(e.msg)}</b>${e.frag?`<p>Қате: «${esc(e.frag)}»${e.fix?` → <span class="fix">${esc(e.fix)}</span>`:''}</p>`:(e.fix?`<p>${esc(e.fix)}</p>`:'')}</div>`).join('')});
+ return (h||'<div class="err g"><b>Мәтін жоқ.</b></div>')+'<p class="note">Сауаттылыққа дескрипторда жеке балл берілмеген, бірақ қатені түзету міндетті.</p>';
+}
+function listHTML(a,k){if(!a.length)return `<div class="err g"><b>${k==='idea'?'Идея толық ашылған.':'Тапсырма талапқа сай орындалған.'}</b></div>`;return a.map(e=>`<div class="err ${e.k==='w'?'w':''}"><p>${esc(e.msg)}</p></div>`).join('')}
+
+function report(R,short){
+ const n=$('sName').value.trim(),cl=$('sClass').value.trim();
+ const mins=start?Math.round((Date.now()-start)/60000):0;
+ const cut=t=>short&&t.length>350?t.slice(0,350)+'…':t;
+ const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
+ return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Нәтиже: '+R.total+' / 10','Тексеру саны: '+tries+' · Уақыт: '+mins+' мин','Дәптер фотосы: '+(shots.length?shots.length+' бет (сурет бөлек жіберіледі)':'жоқ'),'',
+ '— Дескрипторлар —',...R.D.map(d=>`${d.n}) ${d.d}: ${d.s}/${d.max}`),'',
+ '— Қатемен жұмыс —','Сауаттылық: '+litN+' ескерту',...R.lit.flatMap(x=>x.out.slice(0,6).map(e=>`• ${x.l}: ${e.msg}${e.frag?' («'+e.frag+'»'+(e.fix?' → '+e.fix:'')+')':''}`)),
+ 'Идея: '+(R.idea.length?R.idea.length+' ескерту':'толық'),...R.idea.map(e=>'• '+e.msg.split('.')[0]+'.'),
+ 'Тапсырманы орындау: '+(R.task.length?R.task.length+' ескерту':'толық'),...R.task.map(e=>'• '+e.msg.split('. ')[0]+'.'),'',
+ '— Жауаптар —','1) '+cut($('a1').value.trim()),'','2) '+cut($('a2').value.trim()),'','3) Эссе ('+R.w[2]+' сөз): '+cut($('a3').value.trim())].join('\n');
+}
+function phone(){let d=$('tPhone').value.replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length>=11&&d.length<=13?d:''}
+function updLinks(){if(!last)return;const p=phone(),full=report(last,false);let txt=full;if(encodeURIComponent(txt).length>7000)txt=report(last,true);
+ $('waBtn').href=p?'https://wa.me/'+p+'?text='+encodeURIComponent(txt):'#';$('tgBtn').href=p?'https://t.me/+'+p:'#';$('rep').textContent=full}
+$('tPhone').addEventListener('input',()=>{$('phErr').textContent='';const p=phone();$('phOk').textContent=p?'Жіберілетін нөмір: +'+p.replace(/^(\d)(\d{3})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4 $5')+' — дұрыс екенін тексеріңіз':'';updLinks()});
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){return false}}
+const guard=e=>{if(!phone()){e.preventDefault();$('phErr').textContent='Мұғалімнің нөмірін дұрыс енгізіңіз (мысалы, +7 701 123 45 67).';$('tPhone').focus();return false}return true};
+$('waBtn').addEventListener('click',e=>{if(guard(e))copy(report(last,false))});
+$('tgBtn').addEventListener('click',async e=>{if(!guard(e))return;const ok=await copy(report(last,false));$('sendNote').textContent=ok?'Есеп көшірілді ✓ Telegram-да мұғалімнің чатына «Қою» (Paste) жасап, жіберіңіз.':'Көшіру мүмкін болмады — «Есепті көру» арқылы мәтінді белгілеп көшіріңіз.'});
+$('copyBtn').onclick=async()=>{const ok=await copy(report(last,false));$('copyBtn').textContent=ok?'Көшірілді ✓':'Көшіру мүмкін емес';setTimeout(()=>$('copyBtn').textContent='Есепті көшіру',2000)};
+$('showBtn').onclick=()=>{const r=$('rep');r.hidden=!r.hidden;$('showBtn').textContent=r.hidden?'Есепті көру':'Жасыру'};
+
+/* дәптер фотосы */
+const shots=[];let sheetURL='',sheetBlob=null;
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function addFiles(fl){
+ $('camErr').textContent='';
+ for(const f of fl){
+  if(shots.length>=6){$('camErr').textContent='Ең көбі 6 бет қосуға болады.';break}
+  if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name)){$('camErr').textContent='Тек сурет файлын таңдаңыз.';continue}
+  try{const u=URL.createObjectURL(f);const im=await loadImg(u);const k=Math.min(1,1600/Math.max(im.width,im.height));
+   const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   shots.push(c.toDataURL('image/jpeg',.85))}
+  catch(e){$('camErr').textContent='Суретті ашу мүмкін болмады. JPG немесе PNG форматында қайта түсіріңіз.'}
+ }
+ drawShots();
+}
+function drawShots(){
+ $('noShots').hidden=shots.length>0;
+ $('shots').innerHTML=shots.map((s,i)=>`<div class="shot"><img src="${s}" alt="${i+1}-бет"><span>${i+1}-бет</span><button data-i="${i}" aria-label="${i+1}-бетті өшіру">×</button></div>`).join('');
+ sheetURL='';$('sheet').hidden=true;if(last)updLinks();
+}
+$('shots').onclick=e=>{const b=e.target.closest('button[data-i]');if(b){shots.splice(+b.dataset.i,1);drawShots()}};
+['camIn','galIn'].forEach(id=>$(id).addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''}));
+async function buildSheet(){
+ const W=1240,pad=40,head=170,ims=await Promise.all(shots.map(loadImg));
+ const hs=ims.map(im=>Math.round(im.height*(W-pad*2)/im.width));
+ const c=document.createElement('canvas');c.width=W;c.height=head+hs.reduce((a,b)=>a+b+70,0)+pad;
+ const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,c.height);
+ g.fillStyle='#0f3b33';g.fillRect(0,0,W,head);
+ g.fillStyle='#fff';g.font='700 40px Rubik, sans-serif';g.fillText(($('sName').value.trim()||'Оқушы')+' · '+$('sClass').value.trim(),pad,70);
+ g.font='26px "Noto Sans", sans-serif';g.fillStyle='#cfe3dc';
+ g.fillText('БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»'+(last?' · Нәтиже: '+last.total+'/10':''),pad,115);
+ g.fillText('Дәптер фотосы · '+shots.length+' бет · '+new Date().toLocaleString('kk-KZ'),pad,150);
+ let y=head+20;
+ ims.forEach((im,i)=>{g.fillStyle='#c4262e';g.font='700 26px Rubik, sans-serif';g.fillText((i+1)+'-бет',pad,y+30);y+=50;g.drawImage(im,pad,y,W-pad*2,hs[i]);g.strokeStyle='#d9e1de';g.lineWidth=2;g.strokeRect(pad,y,W-pad*2,hs[i]);y+=hs[i]+20});
+ sheetURL=c.toDataURL('image/jpeg',.85);
+ sheetBlob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+}
+const fname=()=>'BJB4_'+(($('sName').value.trim()||'oqushy').replace(/[^\p{L}\p{N}]+/gu,'_'))+'.jpg';
+$('saveImg').onclick=async()=>{
+ const n=$('imgNote');if(!shots.length){n.textContent='Алдымен жоғарыдағы «Дәптердегі жұмыстың фотосы» бөлімінен бет қосыңыз.';$('nb').scrollIntoView({behavior:'smooth'});return}
+ n.textContent='Сурет дайындалуда…';
+ try{if(!sheetURL)await buildSheet()}catch(e){n.textContent='Суретті жинау мүмкін болмады.';return}
+ let dl=null;try{dl=await Promise.race([window.claude?.use?window.claude.use('downloads'):null,new Promise(r=>setTimeout(()=>r(null),4000))])}catch(e){}
+ if(dl){try{await dl.save({filename:fname(),data:sheetBlob});n.textContent='Сурет сақталды ✓ Енді мұғалімнің чатында 📎 арқылы жіберіңіз.';return}
+  catch(e){if(e&&e.code==='declined'){n.textContent='Сақтаудан бас тарттыңыз. Қайта басуға болады.';return}}}
+ if(!window.claude){try{const a=document.createElement('a');a.href=URL.createObjectURL(sheetBlob);a.download=fname();document.body.appendChild(a);a.click();a.remove()}catch(e){}}
+ $('sheet').src=sheetURL;$('sheet').hidden=false;
+ n.textContent=(window.claude?'':'Сурет жүктелді (Downloads/Жүктеулер). Жүктелмесе: ')+'Төмендегі суретті басып тұрыңыз → «Суретті сақтау» (немесе «Бөлісу» → WhatsApp / Telegram).';
+};
+$('prevImg').onclick=async()=>{if(!shots.length){$('imgNote').textContent='Фото қосылмаған.';return}if(!sheetURL)await buildSheet();const s=$('sheet');s.src=sheetURL;s.hidden=!s.hidden;$('prevImg').textContent=s.hidden?'Суретті көру':'Жасыру'};
+
+$('checkBtn').onclick=()=>{
+ $('formErr').textContent='';
+ if(!$('sName').value.trim()){$('formErr').textContent='Алдымен аты-жөніңізді жазыңыз.';$('sName').focus();return}
+ if(![1,2,3].some(i=>$('a'+i).value.trim())){$('formErr').textContent='Ең болмағанда бір тапсырманы орындаңыз.';return}
+ tries++;store.set('bjb4_tries',tries);$('tries').textContent='Тексеру саны: '+tries;
+ last=grade();sheetURL='';render(last);updLinks();$('result').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+}
+</script>
+</body>
+</html>
