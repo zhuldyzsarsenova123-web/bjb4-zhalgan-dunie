@@ -87,7 +87,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var
  <ul>
   <li>Жұмыс басталғаннан кейін <b>басқа бетке, браузерге не қосымшаға өтуге болмайды</b>. Өтсеңіз, платформа бірден бұғатталады, жұмысыңыз сол күйінде мұғалімге «бұзушылық» белгісімен барады.</li>
   <li>Жауап өрістеріне <b>көшіріп қою (вставка) жабық</b> — тек өзіңіз тересіз.</li>
-  <li>Эссені абзацқа бөліп жазыңыз (Enter): кіріспе, негізгі бөлім, қорытынды. Абзацтар мұғалімге сол қалпында барады.</li>
+  <li>Эссе <b>берілген құрылыммен</b> жазылады (3-тапсырмадағы үлгіні қараңыз). Әр бөлім жаңа абзацтан (Enter) басталады. «Кіріспе», «Негізгі бөлім», «Қорытынды» деген сөздерді жазбаңыз. Жұмыс мұғалімге абзацтарымен толық барады.</li>
   <li>Дәптерді суретке түсіру үшін ғана камера ашуға рұқсат бар.</li>
   <li>«Жұмысты аяқтау» басылғаннан кейін жауаптар өзгертілмейді.</li>
  </ul>
@@ -130,8 +130,32 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
  <blockquote>«Адамға, ең алдымен, жанның қажеті, рухтың азығы қажет. Соны ұмытқан сәттен бастап, адамның хайуаннан көп айырмасы болмайды».</blockquote>
  <p class="q">Үзіндіде автор қандай ғаламдық мәселені қозғаған? <b>«Едіге – тағдыр тәлкегіне қарамастан рух тәуелсіздігі үшін күрескен жанкешті адам»</b> тақырыбында әдеби эссе жазыңыз. Сөз көлемі — <b>100–120 сөз</b>.</p>
  <div class="pts"><span>Ғаламдық мәселені анықтайды — 2 балл</span><span>Тарихи оқиғалармен байланыстырады — 1 балл</span><span>Креативтілік — 1 балл</span></div>
- <textarea id="a3" spellcheck="false" autocomplete="off" placeholder="Тақырып. Кіріспе — ғаламдық мәселе… Негізгі бөлім — Едіге бейнесі, тарихи кезең… Қорытынды — менің ойымша…"></textarea>
- <div class="wc"><span><b id="w3">0</b> / 100–120 сөз</span><span><b id="p3">0</b> абзац · кемінде 3</span></div>
+<style>
+.eg{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;background:var(--bg)}
+.eg summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.eg ol{margin:6px 0 0;padding-left:20px;font-size:15px}.eg li{margin:3px 0}
+.eg h4{margin:12px 0 2px;font:600 14px Rubik,sans-serif;color:var(--red)}
+.chk{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.chk li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;background:var(--bg)}
+.chk li b{flex:none;width:20px;text-align:center}
+.chk li.ok b{color:var(--ok)}.chk li.no b{color:var(--red)}.chk li.wn b{color:var(--warn)}
+.chk small{display:block;color:var(--mute)}
+.isent{margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.isent em{font-style:normal;font-weight:700;font-size:12px;display:inline-block;border-radius:99px;padding:1px 8px;margin-right:6px;color:#fff;background:var(--ok)}
+.isent.no em{background:var(--red)}.isent.wn em{background:var(--warn)}
+</style>
+ <details class="eg" open><summary>Эссе жазу үлгісі (міндетті құрылым)</summary>
+  <h4>1-абзац · кіріспе — дәл 5 сөйлем</h4>
+  <ol><li>Тақырыпты бір сөйлеммен түсіндіру.</li><li>Тақырыптың идеясы — бір сөйлем.</li><li>Тақырыптың өзектілігі (бүгін неге маңызды).</li><li>Тезис — бір сөйлеммен дәлелдеу не талдау («Менің ойымша…»).</li><li>Көпір сөйлем — дәлелдерге өту («Мұны мына дәлелдер арқылы көрейік»).</li></ol>
+  <h4>Келесі абзацтар · дәлелдер</h4>
+  <ol><li><b>Біріншіден,</b> 1-дәлел + оны ашатын 2–4 сөйлем.</li><li><b>Екіншіден,</b> 2-дәлел + 2–4 сөйлем.</li><li><b>Үшіншіден,</b> (қажет болса) 3-дәлел + 2–4 сөйлем.</li></ol>
+  <h4>Соңғы абзац · қорытынды</h4>
+  <ol><li>«Қорыта келгенде…», «Түйіндей келе…» деп бастап, ойды түйіндеу.</li></ol>
+  <p class="note" style="margin-top:8px">«Кіріспе», «Негізгі бөлім», «Қорытынды» деген сөздерді эссеге жазбаңыз — әр бөлімді жаңа абзацтан бастаңыз.</p>
+ </details>
+ <textarea id="a3" spellcheck="false" autocomplete="off" placeholder="1-абзац: 5 сөйлем (тақырып, идея, өзектілік, тезис, көпір)&#10;2-абзац: Біріншіден, …&#10;3-абзац: Екіншіден, …&#10;Соңғы абзац: Қорыта келгенде, …"></textarea>
+ <div class="wc"><span>Сөз саны: <b id="w3">0</b> (талап 100–120)</span><span><b id="p3">0</b> абзац · кемінде 4</span></div>
+ <ul class="chk" id="estr" aria-live="polite"></ul>
 </section>
 
 <style>
@@ -294,6 +318,53 @@ const DICT={'ушін':'үшін','ушин':'үшін','үшын':'үшін','�
 const NAMES=['едіге','елубай','смағұл','қазақстан','алаш'];
 const KZ=/[әғқңөұүһі]/i;
 const paras=t=>t.split(/\n+/).filter(s=>s.trim()).length;
+const sents=t=>(t.match(/[^.!?…]+(?:[.!?…]+[»"”)]*|$)/g)||[]).map(s=>s.trim()).filter(s=>words(s).length>0);
+const has=(s,list)=>hits(s,list).length>0;
+const ES={
+ topic:['едіге','рух','тәуелсіз','тағдыр','жанкешті','күрес','тәлкег','еркіндік','азат'],
+ idea:['идея','негізгі ой','ой ','мақсат','көрсет','түсін','үйрет','насихат','ұғын','мән','мәні','жеткіз','айтпақ'],
+ actual:['өзект','бүгін','қазір','маңызд','заман','жастар','әлі де','күні бүгін','өмірде','қоғамда','әр адам'],
+ thesis:['менің ойымша','меніңше','пікірімше','ойлаймын','санаймын','сенемін','шындығында','расында','анық','сөзсіз','дәлел','себебі','өйткені','деуге болады','айтуға болады'],
+ bridge:['дәлел','қарастыр','көрейік','талдайық','тоқтал','мысал','айтар болсақ','көз жеткіз','төмен','келесі','неліктен','дәлелдейін','дәлелдейік','ашайық','көрсетейін'],
+ concl:['қорыта','түйіндей','түйін','қорытындыла','сонымен','демек','жоғарыда','осылайша','сайып келгенде','қорытындысында']
+};
+const MARK=[['біріншіден','Біріншіден'],['екіншіден','Екіншіден'],['үшіншіден','Үшіншіден'],['төртіншіден','Төртіншіден']];
+function essayCheck(t){
+ const P=t.replace(/\r/g,'').split(/\n+/).map(s=>s.trim()).filter(Boolean);
+ const items=[],add=(ok,title,detail,warn)=>items.push({st:ok?'ok':(warn?'wn':'no'),title,detail:ok?'':detail});
+ const w=words(t).length;
+ const head=P.filter(p=>/^(кіріспе|негізгі\s+бөлім|қорытынды|тақырып)\s*[:.\-–—]?\s*$/i.test(p)||/^(кіріспе|негізгі\s+бөлім|қорытынды)\s*[:\-–—]/i.test(p));
+ const P2=P.filter(p=>!/^(кіріспе|негізгі\s+бөлім|қорытынды|тақырып)\s*[:.\-–—]?\s*$/i.test(p));
+ let introS=[],segs=[];
+ add(w>=100&&w<=120,'Сөз саны: '+w,w<100?'Тағы '+(100-w)+' сөз жазыңыз (талап 100–120).':'Талап 100–120 сөз — '+(w-120)+' сөз артық.');
+ add(!head.length,'«Кіріспе / Негізгі бөлім / Қорытынды» деген сөздер жазылмаған','Бұл сөздерді өшіріңіз: '+head.map(x=>'«'+x.slice(0,25)+'»').join(', ')+'. Бөлімдер тек абзацпен ажыратылады.');
+ add(P2.length>=4,'Абзац саны: '+P2.length+' (кемінде 4: кіріспе, 2 дәлел, қорытынды)','Әр бөлімді жаңа абзацтан бастаңыз (Enter): кіріспе → Біріншіден → Екіншіден → қорытынды.');
+ if(!P2.length)return {items,introS,segs,w,p:0};
+ // кіріспе
+ const intro=P2[0];introS=sents(intro);
+ const startsArg=/^(біріншіден|екіншіден)/i.test(intro);
+ add(!startsArg&&introS.length===5,'Кіріспе 5 сөйлемнен тұрады ('+introS.length+' сөйлем)',startsArg?'Эссе бірден «Біріншіден» деп басталған — алдымен 5 сөйлемдік кіріспе жазыңыз.':'Кіріспе абзацы дәл 5 сөйлем болуы керек, қазір '+introS.length+'.');
+ const roles=[['Тақырыпты түсіндіру','topic','1-сөйлемде тақырыпты (Едіге, рух тәуелсіздігі, тағдыр) атап түсіндіріңіз.'],['Тақырыптың идеясы','idea','2-сөйлемде тақырыптың идеясын айтыңыз («Тақырыптың негізгі идеясы — …»).'],['Өзектілігі','actual','3-сөйлемде тақырыптың бүгінгі өзектілігін көрсетіңіз («Бұл мәселе бүгін де өзекті, себебі …»).'],['Тезис','thesis','4-сөйлем — тезис: «Менің ойымша, …» деп бір сөйлеммен дәлелдеу не талдау.'],['Көпір сөйлем','bridge','5-сөйлем — көпір: «Мұны мынадай дәлелдер арқылы көрейік» сияқты дәлелдерге өту.']];
+ introS=introS.map((s,i)=>{const r=roles[i];if(!r)return {s,role:'Артық сөйлем',st:'no',hint:'Кіріспеде 5 сөйлемнен артық болмауы керек.'};const ok=has(s,ES[r[1]]);return {s,role:(i+1)+'. '+r[0],st:ok?'ok':'wn',hint:ok?'':r[2]}});
+ const rolesOk=introS.length===5&&introS.every(x=>x.st==='ok');
+ add(rolesOk,'Кіріспе сөйлемдерінің рөлі сақталған (тақырып → идея → өзектілік → тезис → көпір)','Кейбір сөйлем өз рөлін атқармай тұр — «Эссе құрылымы» бөлімінде әр сөйлем көрсетілген.',introS.length===5);
+ // негізгі бөлім
+ const body=P2.slice(1,P2.length>2?-1:undefined).join('\n');
+ const found=MARK.map(([k,lab])=>{const m=body.toLowerCase().search(new RegExp('(^|[\\s«(])'+k));return {k,lab,i:m<0?-1:m+(m>0?1:0)}}).filter(x=>x.i>=0);
+ const ordered=found.every((x,i)=>i===0||x.i>found[i-1].i)&&found.map(x=>x.k).join()===MARK.slice(0,found.length).map(x=>x[0]).join();
+ add(found.length>=2&&ordered,'Дәлелдер «Біріншіден», «Екіншіден»'+(found.length>2?', «Үшіншіден»':'')+' деп берілген',found.length<2?'Негізгі бөлімде кемінде екі дәлел болуы керек: «Біріншіден, …», «Екіншіден, …».':'Дәлелдер ретімен берілмеген: Біріншіден → Екіншіден → Үшіншіден.');
+ segs=found.map((x,i)=>{const end=i+1<found.length?found[i+1].i:body.length;const seg=body.slice(x.i,end).trim();const n=sents(seg).length;return {lab:x.lab,n,seg}});
+ segs.forEach(s=>add(s.n>=3&&s.n<=5,'«'+s.lab+'»: дәлел + '+Math.max(0,s.n-1)+' ашатын сөйлем',s.n<3?'Дәлелді 2–4 сөйлеммен ашыңыз (қазір '+Math.max(0,s.n-1)+').':'Дәлелді ашатын сөйлем 4-тен аспауы керек (қазір '+(s.n-1)+').'));
+ const sepPara=found.length>=2&&found.every(x=>x.i===0||body[x.i-1]==='\n');
+ if(found.length>=2)add(sepPara,'Әр дәлел жаңа абзацтан басталған','«Біріншіден», «Екіншіден» әрқайсысы жаңа абзацтан (Enter) басталсын.',true);
+ // қорытынды
+ const last=P2.length>2?P2[P2.length-1]:'';
+ const lastIsArg=/біріншіден|екіншіден|үшіншіден/i.test(last);
+ add(last&&!lastIsArg&&has(last.split(/[.!?]/)[0],ES.concl),'Қорытынды бөлек абзацпен, түйіндеу сөзімен басталған',!last||lastIsArg?'Соңына бөлек қорытынды абзацын жазыңыз.':'Қорытындыны «Қорыта келгенде…», «Түйіндей келе…» деп бастаңыз.',!!last&&!lastIsArg);
+ return {items,introS,segs,w,p:P2.length};
+}
+function drawEssay(){const t=$('a3').value;const E=essayCheck(t);$('estr').innerHTML=t.trim()?E.items.map(x=>`<li class="${x.st}"><b>${x.st==='ok'?'✓':x.st==='wn'?'!':'✗'}</b><span>${esc(x.title)}${x.detail?`<small>${esc(x.detail)}</small>`:''}</span></li>`).join(''):''}
+
 
 function literacy(t,label){
  const out=[],spans=[];
@@ -355,13 +426,13 @@ function grade(){
  const o=hits(a3,K.own),f=hits(a3,K.fig).length+(a3.match(/\?/g)||[]).length;s=(o.length&&f&&w3>=60)?1:0;
  D.push({n:3,d:'өз пікірін білдіруде креативтілік танытады',max:1,s,why:o.length?'Жеке пікір бар'+(f?', бейнелі тіл бар':', бейнелі тіл жоқ'):'Жеке пікір білдірілмеген'});
  if(!s)tip(idea,'3-тапсырма: жеке пікір мен креативтілік жеткіліксіз. «Менің ойымша…» деп өз көзқарасыңызды айтып, теңеу (сияқты, секілді), риторикалық сұрақ, бүгінгі өмірмен байланыс қосыңыз.');
- if(w3&&(w3<100||w3>120))tip(task,'3-тапсырма: эссе көлемі '+w3+' сөз. Талап — 100–120 сөз. '+(w3<100?(100-w3)+' сөз қосыңыз.':(w3-120)+' сөз қысқартыңыз.'));
+
  if(w3&&!/едіге/i.test(a3))tip(task,'3-тапсырма: эссе тақырыбы Едіге туралы, бірақ кейіпкердің есімі аталмаған.');
- const pc=paras(a3);if(w3>=40&&pc<3)tip(task,'3-тапсырма: эссе '+pc+' абзацтан тұрады. Кемінде 3 абзац керек: кіріспе, негізгі бөлім, қорытынды (жаңа абзац — Enter).','w');
+
  if(cp3>=3)tip(task,'3-тапсырма: үзінді көшіріліп берілген — дәйексөзді қысқа келтіріп, өз ойыңызды көбірек жазыңыз.','w');
  [[a1,1],[a2,2],[a3,3]].forEach(([a,n])=>{if(!a)tip(task,n+'-тапсырма орындалмаған.')});
  const lit=[[a1,'1-тапсырма'],[a2,'2-тапсырма'],[a3,'3-тапсырма']].map(([t,l])=>({t,l,...literacy(t,l)}));
- return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3],p3:paras(a3)};
+ return {D,idea,task,lit,total:D.reduce((x,y)=>x+y.s,0),w:[w1,w2,w3],p3:paras(a3),es:essayCheck(a3)};
 }
 
 /* уақыт, сақтау, бақылау */
@@ -374,7 +445,7 @@ const hhmm=t=>new Date(t).toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-d
 const tick=()=>{if(!start||state!=='active')return;const left=25*60-Math.floor((Date.now()-start)/1000);const v=Math.max(0,left);$('timer').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('timerBox').classList.toggle('low',v<300);if(left<=0)$('timerBox').firstElementChild.textContent='Уақыт аяқталды — «Жұмысты аяқтау» батырмасын басыңыз'};
 setInterval(tick,1000);
 ['sName','sClass','a1','a2','a3'].forEach(id=>{const v=store.get('bjb4_'+id);if(v!==null&&v!=='')$(id).value=v;$(id).addEventListener('input',()=>{store.set('bjb4_'+id,$(id).value);counts()})});
-function counts(){const w=AREAS.map(i=>words($(i).value).length);$('w1').textContent=w[0]+' сөз';$('w2').textContent=w[1]+' сөз';const b=$('w3');b.textContent=w[2];b.className=w[2]>=100&&w[2]<=120?'good':(w[2]?'bad':'');const pc=paras($('a3').value),pb=$('p3');pb.textContent=pc;pb.className=pc>=3?'good':(pc?'bad':'')}
+function counts(){const w=AREAS.map(i=>words($(i).value).length);$('w1').textContent=w[0]+' сөз';$('w2').textContent=w[1]+' сөз';const b=$('w3');b.textContent=w[2];b.className=w[2]>=100&&w[2]<=120?'good':(w[2]?'bad':'');const pc=paras($('a3').value),pb=$('p3');pb.textContent=pc;pb.className=pc>=4?'good':(pc?'bad':'');drawEssay()}
 
 /* көшіріп қоюға тыйым */
 const prev={};
@@ -441,17 +512,25 @@ function render(R){
  const lv=$('lvl');lv.textContent=L[0];lv.style.background=L[1];lv.style.color=L[2];$('verdict').textContent=L[3];
  $('desc').innerHTML=R.D.map(d=>`<tr><td>${d.n}</td><td>${esc(d.d)}<span class="why">${esc(d.why)}</span></td><td class="n ${d.s===d.max?'got':'lost'}">${d.s} / ${d.max}</td></tr>`).join('');
  const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
- const tabs=[['lit','Сауаттылық',litN],['idea','Идея',R.idea.length],['task','Тапсырманы орындау',R.task.length]];
+ const esN=R.es.items.filter(x=>x.st!=='ok').length;
+ const tabs=[['ess','Эссе құрылымы',esN],['lit','Сауаттылық',litN],['idea','Идея',R.idea.length],['task','Тапсырманы орындау',R.task.length]];
  $('tabs').innerHTML=tabs.map((t,i)=>`<button role="tab" aria-selected="${i===0}" data-t="${t[0]}">${t[1]}${t[2]?`<em>${t[2]}</em>`:''}</button>`).join('');
- const show=k=>{[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$('tabBody').innerHTML=k==='lit'?litHTML(R):listHTML(R[k],k)};
+ const show=k=>{[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));$('tabBody').innerHTML=k==='lit'?litHTML(R):k==='ess'?essHTML(R.es):listHTML(R[k],k)};
  $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.t)};
- show('lit');
+ show('ess');
 }
 function markText(t,spans){spans=spans.slice().sort((a,b)=>a[0]-b[0]);let o='',p=0;for(const[s,e]of spans){if(s<p)continue;o+=esc(t.slice(p,s))+'<mark>'+esc(t.slice(s,e)||' ')+'</mark>';p=e}return o+esc(t.slice(p))}
 function litHTML(R){
  let h='';
  R.lit.forEach(x=>{if(!x.t)return;h+=`<p class="mk-h">${x.l} — ${x.out.length?x.out.length+' ескерту':'қате табылмады'}</p>`;if(x.spans.length)h+=`<div class="marked">${markText(x.t,x.spans)}</div>`;h+=x.out.map(e=>`<div class="err ${e.k==='w'?'w':''}"><b>${esc(e.msg)}</b>${e.frag?`<p>Қате: «${esc(e.frag)}»${e.fix?` → <span class="fix">${esc(e.fix)}</span>`:''}</p>`:(e.fix?`<p>${esc(e.fix)}</p>`:'')}</div>`).join('')});
  return (h||'<div class="err g"><b>Мәтін жоқ.</b></div>')+'<p class="note">Сауаттылыққа дескрипторда жеке балл берілмеген, бірақ қатені түзету міндетті.</p>';
+}
+function essHTML(E){
+ if(!E.w)return '<div class="err"><b>Эссе жазылмаған.</b></div>';
+ let o=`<ul class="chk">${E.items.map(x=>`<li class="${x.st}"><b>${x.st==='ok'?'✓':x.st==='wn'?'!':'✗'}</b><span>${esc(x.title)}${x.detail?`<small>${esc(x.detail)}</small>`:''}</span></li>`).join('')}</ul>`;
+ if(E.introS.length)o+='<p class="mk-h" style="margin-top:16px">Кіріспе сөйлемдері</p>'+E.introS.map(x=>`<div class="isent ${x.st}"><em>${esc(x.role)}</em>${esc(x.s)}${x.hint?`<small style="display:block;color:var(--mute);margin-top:4px">${esc(x.hint)}</small>`:''}</div>`).join('');
+ if(E.segs.length)o+='<p class="mk-h" style="margin-top:16px">Дәлелдер</p>'+E.segs.map(s=>`<div class="isent ${s.n>=3&&s.n<=5?'ok':'no'}"><em>${esc(s.lab)} · ${s.n} сөйлем</em>${esc(s.seg.slice(0,220))}${s.seg.length>220?'…':''}</div>`).join('');
+ return o+'<p class="note">Құрылым кілт сөздер мен сөйлем санына қарап тексеріледі; «!» белгісі — мұғалім қарауы керек тұс.</p>';
 }
 function listHTML(a,k){if(!a.length)return `<div class="err g"><b>${k==='idea'?'Идея толық ашылған.':'Тапсырма талапқа сай орындалған.'}</b></div>`;return a.map(e=>`<div class="err ${e.k==='w'?'w':''}"><p>${esc(e.msg)}</p></div>`).join('')}
 
@@ -467,6 +546,7 @@ function report(R){
  '— Қатемен жұмыс —','Сауаттылық: '+litN+' ескерту',...R.lit.flatMap(x=>x.out.slice(0,6).map(e=>`• ${x.l}: ${e.msg}${e.frag?' («'+e.frag+'»'+(e.fix?' → '+e.fix:'')+')':''}`)),
  'Идея: '+(R.idea.length?R.idea.length+' ескерту':'толық'),...R.idea.map(e=>'• '+e.msg.split('.')[0]+'.'),
  'Тапсырманы орындау: '+(R.task.length?R.task.length+' ескерту':'толық'),...R.task.map(e=>'• '+e.msg.split('. ')[0]+'.'),'',
+ '— Эссе құрылымы ('+R.es.items.filter(x=>x.st==='ok').length+'/'+R.es.items.length+' талап орындалды) —',...R.es.items.map(x=>(x.st==='ok'?'✓ ':x.st==='wn'?'! ':'✗ ')+x.title),...R.es.introS.map(x=>'   '+(x.st==='ok'?'✓ ':'! ')+x.role),'',
  '━━━━━━━━━━━━','1-ТАПСЫРМА',ans('a1'),'','━━━━━━━━━━━━','2-ТАПСЫРМА',ans('a2'),'','━━━━━━━━━━━━','3-ТАПСЫРМА · ЭССЕ ('+R.w[2]+' сөз, '+R.p3+' абзац)','«Едіге – тағдыр тәлкегіне қарамастан рух тәуелсіздігі үшін күрескен жанкешті адам»','',essay].join('\n');
 }
 function phone(){let d=$('tPhone').value.replace(/\D/g,'');if(d.length===11&&d[0]==='8')d='7'+d.slice(1);if(d.length===10)d='7'+d;return d.length>=11&&d.length<=13?d:''}
