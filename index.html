@@ -334,14 +334,14 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* тазалау: жұмыс жіберілген соң не ескіргенде құрылғыда ештеңе қалмайды */
-const SENT_MS=10*60000,OLD_MS=3*3600000,VER='2';
+const SENT_MS=10*60000,OLD_MS=3*3600000,VER='3';
 const usedCodes=()=>{try{return JSON.parse(store.get('bjb4used')||'[]')}catch(e){return []}};
 const wipe=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>localStorage.removeItem(k))}catch(e){}};
 const dayKey=c=>new Date().toDateString()+'|'+c;
 const retire=()=>{let c=store.get('bjb4_code');if(c)c=dayKey(c);if(c)store.set('bjb4used',JSON.stringify([...usedCodes().filter(x=>x!==c),c].slice(-20)));wipe()};
 /* бет әр ашылғанда: бітпеген сабақтағы (белсенді не бұғатталған) жұмыстан басқаның бәрі өшеді */
 {const st=store.get('bjb4_state')||'idle',old=Date.now()-(+store.get('bjb4_start')||0)>OLD_MS;
- if(store.get('bjb4v')!==VER){wipe();store.set('bjb4v',VER)}
+ if(store.get('bjb4v')!==VER){wipe();try{localStorage.removeItem('bjb4used')}catch(e){}store.set('bjb4v',VER)}
  else if(st==='idle'){const c=store.get('bjb4_ctry');wipe();if(c)store.set('bjb4_ctry',c)}
  else if(st==='done'||store.get('bjb4_end')||old)retire()}
 const words=t=>(t.match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіЭэ0-9-]+/g)||[]);
