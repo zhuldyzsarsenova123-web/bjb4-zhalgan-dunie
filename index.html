@@ -92,7 +92,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var
 #sentAsk .box{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--deep2);border-radius:20px;max-width:480px;width:100%;padding:26px}
 #sentAsk h2{font-size:26px}
 body.sent header,body.sent main{display:none}
-html{overscroll-behavior:none}body{overscroll-behavior:none}
+html.work,html.work body{overscroll-behavior:none}
 </style>
 <section class="card rules" id="rules">
  <h2 style="font-size:22px">Жұмыс ережесі</h2>
@@ -551,6 +551,7 @@ window.addEventListener('popstate',()=>{if(state==='active'){try{history.pushSta
 document.addEventListener('click',e=>{if(state==='active'&&!(e.target.closest&&e.target.closest('textarea,input,button,a,label')))goFull()});
 
 function applyState(){
+ document.documentElement.classList.toggle('work',state==='active');
  const work=[...document.querySelectorAll('.task'),$('nb'),$('checkCard')];
  work.forEach(s=>s.style.display=(state==='idle'||state==='locked')?'none':'');
  const ro=state==='locked'||state==='done';
