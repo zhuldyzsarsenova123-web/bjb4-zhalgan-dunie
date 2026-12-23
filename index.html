@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef1ee,#0d1614);--paper:light-dark(#ffffff,#16211e);--ink:light-dark(#14201d,#e8efec);--mute:light-dark(#5b6a66,#9fb0ab);--line:light-dark(#d9e1de,#2a3834);--deep:#0f3b33;--deep2:#155246;--red:light-dark(#c4262e,#ff6b6f);--redbg:light-dark(#fde9e9,#3a1a1c);--ok:light-dark(#1d7a4a,#5fd39a);--okbg:light-dark(#e3f4ea,#123224);--warn:light-dark(#a15c00,#f0b45a);--warnbg:light-dark(#fff3dd,#33260f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Rubik,"Noto Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 .wrap{max-width:900px;margin:0 auto;padding:0 max(4vw,14px)}
@@ -45,7 +46,7 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px soli
 @media(max-width:560px){.who{grid-template-columns:1fr}}
 label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--mute)}
 .timer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--bg);font-size:15px}
-.timer strong{font-family:Rubik;font-size:22px;font-variant-numeric:tabular-nums}
+.timer strong{flex:none;font-family:Rubik;font-size:22px;font-variant-numeric:tabular-nums}
 .timer.low strong{color:var(--red)}
 </style>
 <header class="top">
@@ -558,7 +559,7 @@ function applyState(){
  $('startBtn').hidden=state!=='idle';
  $('status').hidden=state==='idle';
  $('status').classList.toggle('bad',state==='locked');
- $('statusTxt').textContent=state==='active'?'Бақылау қосулы — бетте қалыңыз':state==='locked'?'Жұмыс бұғатталды: платформадан шығу тіркелді':'Жұмыс аяқталды';
+ $('statusTxt').textContent=state==='active'?'Бақылау қосулы — бетте қалыңыз':state==='locked'?'Жұмыс бұғатталды: платформадан шығу тіркелді':state==='done'?'Жұмыс аяқталды':'';
  $('checkBtn').hidden=ro;
  document.querySelectorAll('#nb .cam label').forEach(l=>l.style.display=state==='done'?'':'none');
  $('noShots').textContent=state==='done'?'Әзірге фото жоқ. Қажет болса, Word файлын жібермей тұрып қосыңыз.':'Фото жұмыс аяқталғаннан кейін қосылады.';
