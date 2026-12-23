@@ -260,6 +260,7 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 </style>
 <section class="card send" id="send" style="display:none">
  <h2>Мұғалімге жіберу</h2>
+ <p style="margin:10px 0 0;padding:10px 14px;border-radius:12px;background:var(--redbg);color:var(--red);font-weight:600">Word файлын қазір жіберіңіз. Бетті жапсаңыз не жаңартсаңыз, жұмыс өшеді.</p>
  <div id="wordStep" style="margin-top:14px;padding:16px;border:2px solid #2b579a;border-radius:14px">
   <h3 style="font-size:18px">Жұмысты Word құжатымен жіберу (міндетті)</h3>
   <p class="note" style="margin-top:6px">Бүкіл жұмыс — баллдар, дескрипторлар, жауаптар (эссе абзацтарымен), қатемен жұмыс және дәптер фотосы — бір Word құжатына жиналады. Мұғалім оны басып шығарып, құжат ретінде сақтай алады.</p>
@@ -332,14 +333,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* тазалау: жұмыс жіберілген соң не ескіргенде құрылғыда ештеңе қалмайды */
-const SENT_MS=10*60000,OLD_MS=2*3600000;
+const SENT_MS=10*60000,OLD_MS=3*3600000,VER='2';
 const usedCodes=()=>{try{return JSON.parse(store.get('bjb4used')||'[]')}catch(e){return []}};
 const wipe=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>localStorage.removeItem(k))}catch(e){}};
 const retire=()=>{const c=store.get('bjb4_code');if(c)store.set('bjb4used',JSON.stringify([...usedCodes().filter(x=>x!==c),c].slice(-20)));wipe()};
-{const st=store.get('bjb4_state')||'idle',end=+store.get('bjb4_end')||0,sent=+store.get('bjb4_sent')||0;
- if(st==='idle'){const c=store.get('bjb4_ctry');wipe();if(c)store.set('bjb4_ctry',c)}
- else if(end&&(sent?Date.now()-sent>SENT_MS:Date.now()-end>OLD_MS))retire();
- else if(st==='locked'&&end)store.set('bjb4_state','done')}
+/* бет әр ашылғанда: бітпеген сабақтағы (белсенді не бұғатталған) жұмыстан басқаның бәрі өшеді */
+{const st=store.get('bjb4_state')||'idle',old=Date.now()-(+store.get('bjb4_start')||0)>OLD_MS;
+ if(store.get('bjb4v')!==VER){wipe();store.set('bjb4v',VER)}
+ else if(st==='idle'){const c=store.get('bjb4_ctry');wipe();if(c)store.set('bjb4_ctry',c)}
+ else if(st==='done'||store.get('bjb4_end')||old)retire()}
 const words=t=>(t.match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіЭэ0-9-]+/g)||[]);
 const low=t=>' '+t.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”„.,!?;:()–—\n]/g,' ').replace(/\s+/g,' ')+' ';
 const hits=(t,list)=>{const L=low(t);return list.filter(s=>L.includes(' '+s)||(s.includes(' ')&&L.includes(s)))};
@@ -816,7 +818,9 @@ $('checkBtn').onclick=()=>{
 };
 if(state==='active')lockNow('бетті жаңартты не қайта ашты');
 applyState();
-if(state==='done'){finish();if(store.get('bjb4_sent'))askSent()}
+window.addEventListener('pageshow',e=>{if(e.persisted&&state==='done')location.reload()});
+document.addEventListener('visibilitychange',()=>{const e=+store.get('bjb4_end')||0;if(!document.hidden&&state==='done'&&e&&Date.now()-e>SENT_MS)clearAll()});
+window.addEventListener('beforeunload',e=>{if(state==='done'&&!store.get('bjb4_sent')){e.preventDefault();e.returnValue=''}});
 /* бос күйде браузер ескі мәтінді қайтармасын */
 const blank=()=>{if(state==='idle'){AREAS.concat('sName','sDate','sCode').forEach(i=>$(i).value='');$('pledge').checked=false;counts()}};
 if(state==='idle'){blank();try{if(sessionStorage.getItem('bjb4msg')){sessionStorage.removeItem('bjb4msg');$('startErr').style.color='var(--ok)';$('startErr').textContent='Жұмысыңыз тапсырылды, бұл құрылғыдан өшірілді ✓'}}catch(e){}}
