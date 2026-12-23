@@ -86,15 +86,21 @@ label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var
 #wm{position:fixed;inset:0;z-index:45;pointer-events:none;opacity:.07;background-repeat:repeat}
 #lock .box{background:var(--paper);color:var(--ink);border-radius:20px;max-width:480px;width:100%;padding:26px;border-top:6px solid var(--red)}
 #lock h2{font-size:26px;color:var(--red)}
+#sentAsk{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;align-items:center;justify-content:center;padding:16px}
+#sentAsk.on{display:flex}
+#sentAsk .box{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:6px solid var(--deep2);border-radius:20px;max-width:480px;width:100%;padding:26px}
+#sentAsk h2{font-size:26px}
+body.sent header,body.sent main{display:none}
+html{overscroll-behavior:none}body{overscroll-behavior:none}
 </style>
 <section class="card rules" id="rules">
  <h2 style="font-size:22px">Жұмыс ережесі</h2>
  <ul>
-  <li>Жұмыс басталғаннан кейін <b>басқа бетке, браузерге не қосымшаға өтуге болмайды</b>. Өтсеңіз, платформа бірден бұғатталады, жұмысыңыз сол күйінде мұғалімге «бұзушылық» белгісімен барады.</li>
+  <li>Жұмыс басталғаннан кейін <b>басқа бетке, браузерге не қосымшаға өтуге болмайды</b>. Бетті жисаңыз (свернуть), басқа терезе ашсаңыз не бетті жаңартсаңыз, жұмыс <b>сол сәтте жабылады</b>. Оны тек мұғалім өз PIN-кодымен аша алады.</li>
   <li>Жауап өрістеріне <b>көшіріп қою (вставка) жабық</b> — тек өзіңіз тересіз.</li>
   <li>Эссе <b>берілген құрылыммен</b> жазылады (3-тапсырмадағы үлгіні қараңыз). Әр бөлім жаңа абзацтан (Enter) басталады. «Кіріспе», «Негізгі бөлім», «Қорытынды» деген сөздерді жазбаңыз. Жұмыс мұғалімге абзацтарымен толық барады.</li>
-  <li>Дәптерді суретке түсіру үшін ғана камера ашуға рұқсат бар.</li>
-  <li>«Жұмысты аяқтау» басылғаннан кейін жауаптар өзгертілмейді.</li>
+  <li>Дәптер фотосы жұмыс <b>аяқталғаннан кейін</b> қосылады — жұмыс кезінде камера мен галерея жабық.</li>
+  <li>«Жұмысты аяқтау» басылғаннан кейін жауаптар өзгертілмейді. Word файлы жіберілген соң жұмыс бұл құрылғыдан <b>автоматты өшеді</b>.</li>
   <li>Тапсырма мәтінін көшіру жабық. Жазу барысы (жылдамдық, үзілістер) тіркеліп, мұғалімге жіберіледі.</li>
  </ul>
  <label style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-weight:600;cursor:pointer"><input type="checkbox" id="pledge" style="width:22px;height:22px;flex:none;margin-top:2px">Бұл жұмысты өзім, ешкімнің көмегінсіз, жасанды интеллектті және басқа құрылғыны пайдаланбай орындаймын.</label>
@@ -184,7 +190,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
   <label class="btn" style="background:var(--deep);color:#fff"><input type="file" id="camIn" accept="image/*" capture="environment">Камерамен түсіру</label>
   <label class="btn ghost" style="border:1.5px solid var(--line);color:var(--ink)"><input type="file" id="galIn" accept="image/*" multiple>Галереядан таңдау</label>
  </div>
- <div class="empty" id="noShots">Әзірге фото жоқ. Камера ашылмаса, телефонның камерасымен түсіріп, «Галереядан таңдау» арқылы қосыңыз.</div>
+ <div class="empty" id="noShots"></div>
  <div class="shots" id="shots"></div>
  <p id="camErr" style="color:var(--red);font-weight:600;margin:8px 0 0;font-size:14px"></p>
 </section>
@@ -192,7 +198,7 @@ textarea{min-height:170px;resize:vertical;line-height:1.6}
 <section class="card" id="checkCard">
  <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
   <button class="btn" id="checkBtn" style="background:var(--red);color:#fff">Жұмысты аяқтау және тексеру</button>
-  <span style="font-size:14px;color:var(--mute)" id="tries">Жауаптар осы құрылғыда автоматты сақталады. Аяқтағаннан кейін өзгертуге болмайды.</span>
+  <span style="font-size:14px;color:var(--mute)" id="tries">Аяқтағаннан кейін жауаптарды өзгертуге болмайды.</span>
  </div>
  <p id="formErr" role="alert" style="color:var(--red);font-weight:600;margin:10px 0 0"></p>
 </section>
@@ -255,12 +261,13 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 <section class="card send" id="send" style="display:none">
  <h2>Мұғалімге жіберу</h2>
  <div id="wordStep" style="margin-top:14px;padding:16px;border:2px solid #2b579a;border-radius:14px">
-  <h3 style="font-size:18px">1-қадам · Жұмысты Word құжатымен жіберу (міндетті)</h3>
+  <h3 style="font-size:18px">Жұмысты Word құжатымен жіберу (міндетті)</h3>
   <p class="note" style="margin-top:6px">Бүкіл жұмыс — баллдар, дескрипторлар, жауаптар (эссе абзацтарымен), қатемен жұмыс және дәптер фотосы — бір Word құжатына жиналады. Мұғалім оны басып шығарып, құжат ретінде сақтай алады.</p>
   <div class="sendrow"><button class="btn" id="wordSend" style="background:#2b579a;color:#fff">Word файлын жіберу</button><button class="btn ghost" id="wordSave">Word файлын жүктеу</button></div>
   <p class="note" id="wordNote">«Word файлын жіберу» басқанда телефон WhatsApp не Telegram-ды таңдауды ұсынады — мұғалімнің чатын таңдаңыз. Ұсынбаса, файл жүктеледі: оны чатқа 📎 → «Құжат» арқылы тіркеңіз.</p>
  </div>
- <h3 style="font-size:18px;margin-top:20px">2-қадам · Қысқаша есепті хабарламамен жіберу</h3>
+ <h3 style="font-size:18px;margin-top:20px">Қосымша · Есепті хабарламамен жіберу</h3>
+ <p class="note" style="margin-top:6px"><b>Міндетті емес.</b> Керек болса, Word файлынан <b>бұрын</b> жіберіңіз: Word кеткен соң жұмыс өшеді.</p>
  <p class="note" style="margin-top:6px">Өз мұғаліміңіздің телефон нөмірін <b>өзіңіз теріңіз</b>. Есептің мәтіні тек сол нөмірге WhatsApp не Telegram арқылы барады.</p>
  <div style="margin-top:12px"><label class="l" for="tPhone">Мұғалімнің нөмірі</label><input id="tPhone" type="tel" inputmode="tel" placeholder="+7 701 123 45 67"></div>
  <p id="phOk" style="color:var(--ok);font-weight:600;margin:6px 0 0;font-size:14px"></p><p id="phErr" style="color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px"></p>
@@ -272,9 +279,9 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
  <p class="note" id="sendNote">Telegram мәтінді өзі қоя алмайды: батырманы басқанда есеп көшіріледі, чатқа «Қою» (Paste) жасаңыз.</p>
  <pre id="rep" hidden></pre>
  <div id="photoStep" style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
-  <h3 style="font-size:18px">3-қадам · Дәптер фотосы (бөлек сурет қажет болса)</h3>
+  <h3 style="font-size:18px">Қосымша · Дәптер фотосы (бөлек сурет қажет болса)</h3>
   <ol style="margin:8px 0 0;padding-left:20px;font-size:15px">
-   <li>Алдымен жоғарыдағы батырмамен есепті жіберіңіз.</li>
+   <li>Мұны Word файлын жібермей тұрып жасаңыз.</li>
    <li>«Фотоны сақтау» батырмасын басыңыз — барлық бет аты-жөніңіз жазылған бір суретке жиналады.</li>
    <li>Мұғалімнің чатында 📎 → «Галерея» / «Файл» арқылы сол суретті жіберіңіз.</li>
   </ol>
@@ -299,11 +306,23 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 <div id="lock" role="alertdialog" aria-modal="true" aria-labelledby="lockH">
  <div class="box">
   <h2 id="lockH">Жұмыс бұғатталды</h2>
-  <p style="margin:10px 0 0">Сіз жұмыс кезінде платформадан шығып, басқа бетке не қосымшаға өттіңіз. Ереже бойынша жауаптарды енді өзгертуге болмайды.</p>
+  <p style="margin:10px 0 0">Сіз жұмыс кезінде платформадан шығып, басқа бетке не қосымшаға өттіңіз. Ереже бойынша жұмысыңыз жабылды.</p>
   <p style="margin:10px 0 0;font-weight:600" id="lockInfo"></p>
-  <p style="margin:10px 0 0;color:var(--mute);font-size:15px">Жұмысыңыз сол күйінде тексеріледі және мұғалімге «бұзушылық» белгісімен жіберіледі.</p>
-  <button class="btn" id="lockSend" style="background:var(--red);color:#fff;margin-top:16px;width:100%">Нәтижені көру және мұғалімге жіберу</button>
-  <button class="btn" id="lockT" style="background:transparent;color:var(--mute);margin-top:6px;width:100%;font-weight:600">Мұғалімге: PIN-кодпен тазалау</button>
+  <p style="margin:10px 0 0;color:var(--mute);font-size:15px">Жазғаныңыз өшкен жоқ. Мұғаліміңізді шақырыңыз — жұмысты тек мұғалім аша алады.</p>
+  <label class="l" for="lockPin" style="margin-top:16px">Мұғалімнің PIN-коды</label>
+  <input id="lockPin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN-код">
+  <p id="lockErr" role="alert" style="color:var(--red);font-weight:600;margin:6px 0 0;font-size:14px"></p>
+  <button class="btn" id="lockAllow" style="background:var(--deep);color:#fff;margin-top:12px;width:100%">Рұқсат беру (жалғастырады)</button>
+  <button class="btn" id="lockEnd" style="background:var(--red);color:#fff;margin-top:8px;width:100%">Аяқтату (жазғаны бағаланады)</button>
+ </div>
+</div>
+<div id="sentAsk" role="alertdialog" aria-modal="true" aria-labelledby="sentH">
+ <div class="box">
+  <h2 id="sentH">Файл мұғалімге кетті ме?</h2>
+  <p style="margin:10px 0 0">Мұғалімнің чатынан Word файлының тұрғанын тексеріңіз. «Иә» десеңіз, жұмыс бұл құрылғыдан біржола өшеді.</p>
+  <button class="btn" id="sentYes" style="background:var(--deep);color:#fff;margin-top:16px;width:100%">Иә, кетті</button>
+  <button class="btn" id="sentNo" style="background:transparent;border:1.5px solid var(--line);color:var(--ink);margin-top:8px;width:100%">Жоқ, Word-ты қайта жіберу</button>
+  <p class="note" id="sentNote">Жауап бермесеңіз, жұмыс 10 минуттан кейін өзі өшеді.</p>
  </div>
 </div>
 
@@ -312,6 +331,15 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+/* тазалау: жұмыс жіберілген соң не ескіргенде құрылғыда ештеңе қалмайды */
+const SENT_MS=10*60000,OLD_MS=2*3600000;
+const usedCodes=()=>{try{return JSON.parse(store.get('bjb4used')||'[]')}catch(e){return []}};
+const wipe=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>localStorage.removeItem(k))}catch(e){}};
+const retire=()=>{const c=store.get('bjb4_code');if(c)store.set('bjb4used',JSON.stringify([...usedCodes().filter(x=>x!==c),c].slice(-20)));wipe()};
+{const st=store.get('bjb4_state')||'idle',end=+store.get('bjb4_end')||0,sent=+store.get('bjb4_sent')||0;
+ if(st==='idle'){const c=store.get('bjb4_ctry');wipe();if(c)store.set('bjb4_ctry',c)}
+ else if(end&&(sent?Date.now()-sent>SENT_MS:Date.now()-end>OLD_MS))retire();
+ else if(st==='locked'&&end)store.set('bjb4_state','done')}
 const words=t=>(t.match(/[A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіЭэ0-9-]+/g)||[]);
 const low=t=>' '+t.toLowerCase().replace(/ё/g,'е').replace(/[«»"“”„.,!?;:()–—\n]/g,' ').replace(/\s+/g,' ')+' ';
 const hits=(t,list)=>{const L=low(t);return list.filter(s=>L.includes(' '+s)||(s.includes(' ')&&L.includes(s)))};
@@ -462,7 +490,7 @@ function grade(){
 let start=+store.get('bjb4_start')||0,tries=+store.get('bjb4_tries')||0,last=null;
 let state=store.get('bjb4_state')||'idle';
 let viol=[];try{viol=JSON.parse(store.get('bjb4_viol')||'[]')}catch(e){}
-let pasteTry=+store.get('bjb4_paste')||0,allowUntil=0;
+let pasteTry=+store.get('bjb4_paste')||0;
 const AREAS=['a1','a2','a3'];
 const hhmm=t=>new Date(t).toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const tick=()=>{if(!start||state!=='active')return;const left=25*60-Math.floor((Date.now()-start)/1000);const v=Math.max(0,left);$('timer').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');$('timerBox').classList.toggle('low',v<300);if(left<=0)$('timerBox').firstElementChild.textContent='Уақыт аяқталды — «Жұмысты аяқтау» батырмасын басыңыз'};
@@ -502,20 +530,25 @@ AREAS.forEach(id=>{const el=$(id);prev[id]=el.value;
 
 /* басқа бетке өтуді бақылау */
 function lockNow(reason){
- if(state!=='active'||Date.now()<allowUntil)return;
+ if(state!=='active')return;
  viol.push({t:Date.now(),r:reason});store.set('bjb4_viol',JSON.stringify(viol));
  state='locked';store.set('bjb4_state',state);applyState();
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')lockNow('басқа бетке/қосымшаға өтті')});
 window.addEventListener('pagehide',()=>lockNow('бетті жапты не жаңартты'));
-window.addEventListener('blur',()=>{setTimeout(()=>{if(!document.hasFocus())lockNow('басқа терезеге өтті')},1200)});
-['camIn','galIn'].forEach(id=>$(id).closest('label').addEventListener('click',()=>{allowUntil=Date.now()+180000}));
-['camIn','galIn'].forEach(id=>$(id).addEventListener('change',()=>{allowUntil=Date.now()+1500}));
-window.addEventListener('focus',()=>{if(allowUntil>Date.now())allowUntil=Date.now()+1500});
+window.addEventListener('blur',()=>{setTimeout(()=>{if(!document.hasFocus())lockNow('басқа терезеге өтті')},300)});
+/* толық экран, сөнбейтін экран, «артқа» батырмасы */
+let wake=null;
+async function keepOn(){try{if(navigator.wakeLock&&state==='active'&&!document.hidden)wake=await navigator.wakeLock.request('screen')}catch(e){}}
+function goFull(){try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen){const p=d.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}}catch(e){}}
+function holdOn(){goFull();keepOn();try{history.pushState({w:1},'')}catch(e){}}
+function letGo(){try{if(wake)wake.release();wake=null}catch(e){}try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}}
+window.addEventListener('popstate',()=>{if(state==='active'){try{history.pushState({w:1},'')}catch(e){}}});
+document.addEventListener('click',e=>{if(state==='active'&&!(e.target.closest&&e.target.closest('textarea,input,button,a,label')))goFull()});
 
 function applyState(){
  const work=[...document.querySelectorAll('.task'),$('nb'),$('checkCard')];
- work.forEach(s=>s.style.display=state==='idle'?'none':'');
+ work.forEach(s=>s.style.display=(state==='idle'||state==='locked')?'none':'');
  const ro=state==='locked'||state==='done';
  AREAS.forEach(id=>{$(id).readOnly=ro});
  $('sName').readOnly=$('sClass').readOnly=$('sDate').readOnly=$('sCode').readOnly=state!=='idle';$('pledge').disabled=state!=='idle';if(state!=='idle')$('pledge').checked=true;
@@ -525,8 +558,9 @@ function applyState(){
  $('status').classList.toggle('bad',state==='locked');
  $('statusTxt').textContent=state==='active'?'Бақылау қосулы — бетте қалыңыз':state==='locked'?'Жұмыс бұғатталды: платформадан шығу тіркелді':'Жұмыс аяқталды';
  $('checkBtn').hidden=ro;
- document.querySelectorAll('#nb .cam label').forEach(l=>l.style.display=(state==='active'||state==='done')?'':'none');
- $('lock').classList.toggle('on',state==='locked'&&!last);
+ document.querySelectorAll('#nb .cam label').forEach(l=>l.style.display=state==='done'?'':'none');
+ $('noShots').textContent=state==='done'?'Әзірге фото жоқ. Қажет болса, Word файлын жібермей тұрып қосыңыз.':'Фото жұмыс аяқталғаннан кейін қосылады.';
+ $('lock').classList.toggle('on',state==='locked');
  if(viol.length)$('lockInfo').textContent='Тіркелді: '+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ');
 }
 const SALT='bjb-kz-2026';
@@ -537,20 +571,23 @@ function makeCode(){const d=new Date(),r=String(Math.floor(1000+Math.random()*90
 function codeOk(c){c=String(c).replace(/\D/g,'');if(c.length!==6)return false;const d=new Date(),r=c.slice(0,4),day=ymd(d),s=hourSlot(d);return [0,1,2].some(k=>csum(r,s-k,day)===c.slice(4))}
 let codeTries=+store.get('bjb4_ctry')||0;
 $('startBtn').onclick=()=>{
- const E=$('startErr');
+ const E=$('startErr');E.style.color='var(--red)';
  if(!$('sName').value.trim()){E.textContent='Алдымен аты-жөніңізді жазыңыз.';$('sName').focus();return}
  if(!$('sDate').value.trim()){E.textContent='Күнін өзіңіз жазыңыз.';$('sDate').focus();return}
  if(codeTries>=5){E.textContent='Код 5 рет қате терілді. Мұғаліміңізге жүгініңіз (PIN-кодпен тазалайды).';return}
  if(!codeOk($('sCode').value)){codeTries++;store.set('bjb4_ctry',codeTries);E.textContent='Сабақ коды қате немесе мерзімі өткен ('+codeTries+'/5). Кодты мұғалімнен алыңыз.';$('sCode').focus();return}
+ if(usedCodes().includes($('sCode').value.replace(/\D/g,''))){E.textContent='Бұл кодпен осы құрылғыдан жұмыс тапсырылған. Қайта орындауға тек мұғалім рұқсат береді.';return}
  if(!$('pledge').checked){E.textContent='Адалдық уәдесіне белгі қойыңыз.';return}
- E.textContent='';
+ E.textContent='';E.style.color='var(--red)';
  store.set('bjb4_code',$('sCode').value.replace(/\D/g,''));store.set('bjb4_sDate',$('sDate').value.trim());
  state='active';store.set('bjb4_state',state);start=Date.now();store.set('bjb4_start',start);
- applyState();tick();document.querySelector('.task').scrollIntoView({behavior:'smooth'});
+ holdOn();applyState();tick();document.querySelector('.task').scrollIntoView({behavior:'smooth'});
 };
-$('lockSend').onclick=()=>{finish()};
-$('lockT').onclick=()=>{$('lock').classList.remove('on');const d=$('tReset').querySelector('details');d.open=true;$('tReset').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('pin').focus(),400)};
 const hsh=s=>[...s].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
+const lockPin=()=>{if(hsh($('lockPin').value.trim())!==2088441055){$('lockErr').textContent='PIN-код қате.';return false}$('lockPin').value='';$('lockErr').textContent='';return true};
+$('lockAllow').onclick=()=>{if(!lockPin())return;const v=viol[viol.length-1];if(v){v.ok=Date.now();start+=v.ok-v.t;store.set('bjb4_start',start);store.set('bjb4_viol',JSON.stringify(viol))}
+ state='active';store.set('bjb4_state',state);lastAny=0;holdOn();applyState();tick()};
+$('lockEnd').onclick=()=>{if(lockPin())finish()};
 $('codeBtn').onclick=()=>{if(hsh($('pin').value.trim())!==2088441055){$('pinErr').textContent='PIN-код қате.';$('codeOut').textContent='';return}$('pinErr').textContent='';const c=makeCode();$('codeOut').textContent=c.slice(0,3)+' '+c.slice(3)};
 function drawWm(){const w=$('wm');if(state==='idle'){w.hidden=true;return}const t=($('sName').value.trim()+' · '+($('sDate').value.trim())+' · '+($('sCode').value||'')).replace(/[<&>]/g,'');
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160"><text x="10" y="90" transform="rotate(-20 180 80)" font-family="sans-serif" font-size="18" font-weight="700" fill="#000">${t}</text></svg>`;
@@ -559,7 +596,7 @@ function drawWm(){const w=$('wm');if(state==='idle'){w.hidden=true;return}const 
 document.addEventListener('selectstart',e=>{if(state==='active'&&!(e.target.closest&&e.target.closest('textarea,input')))e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(state==='active')e.preventDefault()});
 $('resetBtn').onclick=()=>{if(hsh($('pin').value.trim())!==2088441055){$('pinErr').textContent='PIN-код қате.';return}
- state='idle';Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
+ state='idle';Object.keys(localStorage).filter(k=>k.startsWith('bjb4')).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
 counts();
 if(tries)$('tries').textContent='Тексеру саны: '+tries;
 
@@ -606,7 +643,7 @@ function report(R){
  const ans=id=>$(id).value.replace(/\r\n?/g,'\n').split(/\n+/).map(s=>s.trim()).filter(Boolean).join('\n\n')||'(орындалмаған)';
  const litN=R.lit.reduce((x,y)=>x+y.out.length,0);
  const ty=typingSummary();
- const mode=viol.length?'⚠️ БҰЗУШЫЛЫҚ: платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). Жұмыс бұғатталды.':'✅ Платформадан шықпады';
+ const mode=viol.length?'⚠️ БҰЗУШЫЛЫҚ: платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). '+(viol.every(v=>v.ok)?'Мұғалім рұқсатымен жалғастырды.':'Жұмысты мұғалім аяқтатты.'):'✅ Платформадан шықпады';
  return ['📘 БЖБ №4 · Қазақ әдебиеті · «Жалған дүние»','Оқушы: '+n,'Сынып: '+cl,'Күні (оқушы жазды): '+$('sDate').value.trim(),'Сабақ коды: '+(store.get('bjb4_code')||'—'),'Нәтиже: '+R.total+' / 10 · баға «'+R.mark+'»','Уақыт: '+mins+' мин','',
  '— Академиялық адалдық —','Платформадан шығу: '+mode,'Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ'),'Адалдық уәдесі: қабылданды','Жазу барысы'+(ty.flags?' (⚠️ '+ty.flags+' күдікті сәт)':' (күдікті сәт жоқ)')+':',...ty.lines.map(l=>'• '+l),'Дәптер фотосы: '+(shots.length?shots.length+' бет':'жоқ'),'',
  '— Дескрипторлар —',...R.D.map(d=>`${d.n}) ${d.d}: ${d.s}/${d.max}`),'Барлығы: '+R.total+' / 10 · баға «'+R.mark+'»',dedTxt(R),'',
@@ -681,7 +718,7 @@ $('prevImg').onclick=async()=>{if(!shots.length){$('imgNote').textContent='Фо�
 let confirmAt=0;
 function finish(){
  try{store.set('bjb4_ts',JSON.stringify(TS))}catch(e){}
- if(state==='active'||state==='locked'){if(state==='active'){state='done';store.set('bjb4_state',state)}store.set('bjb4_end',Date.now())}
+ if(state==='active'||state==='locked'){if(state==='active'||state==='locked'){state='done';store.set('bjb4_state',state)}store.set('bjb4_end',Date.now());letGo()}
  tries=1;store.set('bjb4_tries',1);
  last=grade();sheetURL='';applyState();render(last);updLinks();prepDoc();$('lock').classList.remove('on');
  $('tries').textContent=viol.length?'Жұмыс бұзушылық белгісімен аяқталды':'Жұмыс аяқталды. Жауаптар өзгертілмейді.';
@@ -709,7 +746,7 @@ async function buildDocx(){
  b+=wp(wr('«Пайым мен парасат» бөлімі бойынша жиынтық бағалау',{b:true,sz:16}),{al:'center',after:40});
  b+=wp(wr('С. Елубай, «Жалған дүние» романы',{i:true,sz:12}),{al:'center',after:200});
  b+=wtable([['Оқушы','Сынып','Күні','Сабақ коды','Уақыт','Нәтиже'],[n,cl,$('sDate').value.trim(),store.get('bjb4_code')||'—',mins+' мин',R.total+' / 10 · «'+R.mark+'»']],[2400,1100,1500,1300,1000,2000]);
- b+=wp(wr('Академиялық адалдық: ',{b:true})+wr(viol.length?'БҰЗУШЫЛЫҚ — платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). Жұмыс бұғатталды.':'бұзушылық жоқ — оқушы платформадан шықпады.',{c:viol.length?'C4262E':'1D7A4A'})+wr(' Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ')+'.'),{after:160});
+ b+=wp(wr('Академиялық адалдық: ',{b:true})+wr(viol.length?'БҰЗУШЫЛЫҚ — платформадан '+viol.length+' рет шықты ('+viol.map(v=>hhmm(v.t)+' — '+v.r).join('; ')+'). '+(viol.every(v=>v.ok)?'Мұғалім рұқсатымен жалғастырды.':'Жұмысты мұғалім аяқтатты.'):'бұзушылық жоқ — оқушы платформадан шықпады.',{c:viol.length?'C4262E':'1D7A4A'})+wr(' Көшіріп қою әрекеті: '+(pasteTry?pasteTry+' рет (бұғатталды)':'жоқ')+'.'),{after:160});
  {const ty=typingSummary();b+=wp(wr('Адалдық уәдесі: ',{b:true})+wr('қабылданды. ')+wr('Жазу барысы: ',{b:true})+wr(ty.flags?ty.flags+' күдікті сәт тіркелді':'күдікті сәт жоқ',{c:ty.flags?'C4262E':'1D7A4A'}),{after:40});ty.lines.forEach(l=>b+=wp(wr('• '+l,{sz:10}),{after:20}));b+=wp('',{after:100})}
  b+=wh('Бағалау критерийі және дескрипторлар');
  b+=wtable([['№','Дескриптор — білім алушы','Балл'],...R.D.map(d=>[String(d.n),d.d,d.s+' / '+d.max]),['','Барлығы · баға',R.total+' / 10 · «'+R.mark+'»']],[700,7100,1500]);
@@ -747,20 +784,29 @@ function prepDoc(){if(!last)return;docBlob=null;docBusy=buildDocx().then(b=>{doc
 async function saveDoc(note){
  const b=docBlob||await docBusy;
  let dl=null;try{dl=await Promise.race([window.claude?.use?window.claude.use('downloads'):null,new Promise(r=>setTimeout(()=>r(null),3000))])}catch(e){}
- if(dl){try{await dl.save({filename:docName(),data:b});$('wordNote').textContent='Word файлы сақталды ✓ Мұғалімнің чатына 📎 → «Құжат» арқылы тіркеңіз.';return}catch(e){if(e&&e.code==='declined'){$('wordNote').textContent='Сақтаудан бас тарттыңыз.';return}}}
+ if(dl){try{await dl.save({filename:docName(),data:b});$('wordNote').textContent='Word файлы сақталды ✓ Мұғалімнің чатына 📎 → «Құжат» арқылы тіркеңіз.';return true}catch(e){if(e&&e.code==='declined'){$('wordNote').textContent='Сақтаудан бас тарттыңыз.';return false}}}
  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=docName();document.body.appendChild(a);a.click();a.remove();
- $('wordNote').textContent=(note||'')+'Word файлы жүктелді (Жүктеулер / Downloads) ✓ Мұғалімнің чатына 📎 → «Құжат» арқылы тіркеп жіберіңіз.';
+ $('wordNote').textContent=(note||'')+'Word файлы жүктелді (Жүктеулер / Downloads) ✓ Мұғалімнің чатына 📎 → «Құжат» арқылы тіркеп жіберіңіз.';return true;
 }
-$('wordSend').onclick=async()=>{
+/* жіберілгеннен кейін: жауаптар бірден жасырылады, расталған соң өшеді */
+function askSent(){if(!store.get('bjb4_sent'))store.set('bjb4_sent',Date.now());document.body.classList.add('sent');$('sentAsk').classList.add('on')}
+function clearAll(){retire();state='idle';last=null;docBlob=null;shots.length=0;AREAS.concat('sName','sDate','sCode').forEach(i=>$(i).value='');try{sessionStorage.setItem('bjb4msg','1')}catch(e){}location.replace(location.pathname)}
+function checkSent(){const t=+store.get('bjb4_sent')||0;if(t&&Date.now()-t>SENT_MS)clearAll()}
+setInterval(checkSent,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkSent()});
+async function sendDoc(){
  if(!last)return;
  if(!docBlob){$('wordNote').textContent='Құжат дайындалуда…';try{await docBusy}catch(e){return}}
  const f=new File([docBlob],docName(),{type:docBlob.type});
  if(navigator.canShare&&navigator.canShare({files:[f]})){
-  try{await navigator.share({files:[f],title:'БЖБ №4 — '+$('sName').value.trim(),text:'БЖБ №4 · '+$('sName').value.trim()+' · '+last.total+'/10'});$('wordNote').textContent='Жіберілді ✓';return}
-  catch(e){if(e&&e.name==='AbortError'){$('wordNote').textContent='Жіберу тоқтатылды. Қайта басуға болады.';return}}}
- saveDoc('Телефон файлды тікелей жібере алмады. ');
-};
-$('wordSave').onclick=()=>{if(last)saveDoc('')};
+  const was=store.get('bjb4_sent');store.set('bjb4_sent',was||Date.now());
+  try{await navigator.share({files:[f],title:'БЖБ №4 — '+$('sName').value.trim(),text:'БЖБ №4 · '+$('sName').value.trim()+' · '+last.total+'/10'});$('wordNote').textContent='Word файлы жіберуге берілді.';askSent();return}
+  catch(e){if(!was)try{localStorage.removeItem('bjb4_sent')}catch(x){}if(e&&e.name==='AbortError'){$('wordNote').textContent='Жіберу тоқтатылды. Қайта басуға болады.';return}}}
+ if(await saveDoc('Телефон файлды тікелей жібере алмады. '))askSent();
+}
+$('wordSend').onclick=sendDoc;
+$('wordSave').onclick=async()=>{if(last&&await saveDoc(''))askSent()};
+$('sentYes').onclick=clearAll;
+$('sentNo').onclick=async()=>{await sendDoc();$('sentNote').textContent=$('wordNote').textContent};
 
 $('checkBtn').onclick=()=>{
  $('formErr').textContent='';
@@ -768,9 +814,13 @@ $('checkBtn').onclick=()=>{
  if(Date.now()-confirmAt>6000){confirmAt=Date.now();$('formErr').textContent='Аяқтағаннан кейін жауаптарды өзгертуге болмайды. Сенімді болсаңыз, батырманы тағы бір рет басыңыз.';return}
  finish();
 };
+if(state==='active')lockNow('бетті жаңартты не қайта ашты');
 applyState();
-if(state==='done'||(state==='locked'&&store.get('bjb4_end'))){finish()}
-else if(state==='active')tick();
+if(state==='done'){finish();if(store.get('bjb4_sent'))askSent()}
+/* бос күйде браузер ескі мәтінді қайтармасын */
+const blank=()=>{if(state==='idle'){AREAS.concat('sName','sDate','sCode').forEach(i=>$(i).value='');$('pledge').checked=false;counts()}};
+if(state==='idle'){blank();try{if(sessionStorage.getItem('bjb4msg')){sessionStorage.removeItem('bjb4msg');$('startErr').style.color='var(--ok)';$('startErr').textContent='Жұмысыңыз тапсырылды, бұл құрылғыдан өшірілді ✓'}}catch(e){}}
+window.addEventListener('pageshow',()=>setTimeout(blank,0));
 
 }
 </script>
