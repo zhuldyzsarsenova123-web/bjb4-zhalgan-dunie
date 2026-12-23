@@ -69,7 +69,7 @@ label.l{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var
   <div><label class="l" for="sName">Аты-жөні</label><input id="sName" autocomplete="name" placeholder="Мысалы: Әлиев Нұрсұлтан"></div>
   <div><label class="l" for="sClass">Сынып</label><input id="sClass" value="11 «Ә»"></div>
   <div><label class="l" for="sDate">Күні (өзіңіз жазыңыз)</label><input id="sDate" autocomplete="off" placeholder="Мысалы: 10.12.2026"></div>
-  <div><label class="l" for="sCode">Сабақ коды (мұғалімнен)</label><input id="sCode" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="6 сан"></div>
+  <div><label class="l" for="sCode">Сабақ коды (мұғалімнен)</label><input id="sCode" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4 сан"></div>
  </div>
  <div class="timer" id="timerBox"><span>Қалған уақыт («Жұмысты бастау» басылғанда қосылады)</span><strong id="timer">25:00</strong></div>
 </section>
@@ -295,7 +295,7 @@ pre#rep{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:var
 
 <section class="card" id="tReset" style="margin-top:24px">
  <details><summary style="cursor:pointer;font-weight:600;color:var(--mute);min-height:44px;display:flex;align-items:center">Мұғалімге: сабақ коды және тазалау</summary>
-  <p class="note"><b>Сабақ коды:</b> PIN-кодты енгізіп, «Сабақ кодын алу» батырмасын басыңыз. Шыққан 6 санды тақтаға жазасыз — код тек бүгін, шамамен 2 сағат жарамды. Әр басқан сайын жаңа код шығады. <b>Тазалау:</b> бұғатталған не аяқталған жұмысты осы құрылғыдан өшіреді.</p>
+  <p class="note"><b>Сабақ коды:</b> PIN-кодты енгізіп, «Сабақ кодын алу» батырмасын басыңыз. Шыққан 4 санды тақтаға жазасыз — код тек бүгін, шамамен 2 сағат жарамды. Әр басқан сайын жаңа код шығады. <b>Тазалау:</b> бұғатталған не аяқталған жұмысты осы құрылғыдан өшіреді.</p>
   <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px"><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN-код"></div>
   <div class="sendrow"><button class="btn" id="codeBtn" style="background:var(--red);color:#fff">Сабақ кодын алу</button><button class="btn" id="resetBtn" style="background:var(--deep);color:#fff">Тазалау</button></div>
   <p id="codeOut" style="font:700 48px/1.1 Rubik,sans-serif;letter-spacing:.12em;text-align:center;margin:14px 0 0;color:var(--red)" aria-live="polite"></p>
@@ -337,7 +337,8 @@ const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},se
 const SENT_MS=10*60000,OLD_MS=3*3600000,VER='2';
 const usedCodes=()=>{try{return JSON.parse(store.get('bjb4used')||'[]')}catch(e){return []}};
 const wipe=()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('bjb4_')).forEach(k=>localStorage.removeItem(k))}catch(e){}};
-const retire=()=>{const c=store.get('bjb4_code');if(c)store.set('bjb4used',JSON.stringify([...usedCodes().filter(x=>x!==c),c].slice(-20)));wipe()};
+const dayKey=c=>new Date().toDateString()+'|'+c;
+const retire=()=>{let c=store.get('bjb4_code');if(c)c=dayKey(c);if(c)store.set('bjb4used',JSON.stringify([...usedCodes().filter(x=>x!==c),c].slice(-20)));wipe()};
 /* бет әр ашылғанда: бітпеген сабақтағы (белсенді не бұғатталған) жұмыстан басқаның бәрі өшеді */
 {const st=store.get('bjb4_state')||'idle',old=Date.now()-(+store.get('bjb4_start')||0)>OLD_MS;
  if(store.get('bjb4v')!==VER){wipe();store.set('bjb4v',VER)}
@@ -570,8 +571,8 @@ const SALT='bjb-kz-2026';
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 const csum=(r,slot,day)=>String(hsh(SALT+r+'|'+day+'|'+slot)%100).padStart(2,'0');
 const hourSlot=d=>Math.floor(d.getTime()/3600000);
-function makeCode(){const d=new Date(),r=String(Math.floor(1000+Math.random()*9000));return r+csum(r,hourSlot(d),ymd(d))}
-function codeOk(c){c=String(c).replace(/\D/g,'');if(c.length!==6)return false;const d=new Date(),r=c.slice(0,4),day=ymd(d),s=hourSlot(d);return [0,1,2].some(k=>csum(r,s-k,day)===c.slice(4))}
+function makeCode(){const d=new Date(),used=usedCodes();let c='';for(let i=0;i<60;i++){const r=String(Math.floor(10+Math.random()*90));c=r+csum(r,hourSlot(d),ymd(d));if(!used.includes(dayKey(c))&&c!==$('codeOut').textContent)break}return c}
+function codeOk(c){c=String(c).replace(/\D/g,'');if(c.length!==4)return false;const d=new Date(),r=c.slice(0,2),day=ymd(d),s=hourSlot(d);return [0,1,2].some(k=>csum(r,s-k,day)===c.slice(2))}
 let codeTries=+store.get('bjb4_ctry')||0;
 $('startBtn').onclick=()=>{
  const E=$('startErr');E.style.color='var(--red)';
@@ -579,7 +580,7 @@ $('startBtn').onclick=()=>{
  if(!$('sDate').value.trim()){E.textContent='Күнін өзіңіз жазыңыз.';$('sDate').focus();return}
  if(codeTries>=5){E.textContent='Код 5 рет қате терілді. Мұғаліміңізге жүгініңіз (PIN-кодпен тазалайды).';return}
  if(!codeOk($('sCode').value)){codeTries++;store.set('bjb4_ctry',codeTries);E.textContent='Сабақ коды қате немесе мерзімі өткен ('+codeTries+'/5). Кодты мұғалімнен алыңыз.';$('sCode').focus();return}
- if(usedCodes().includes($('sCode').value.replace(/\D/g,''))){E.textContent='Бұл кодпен осы құрылғыдан жұмыс тапсырылған. Қайта орындауға тек мұғалім рұқсат береді.';return}
+ if(usedCodes().includes(dayKey($('sCode').value.replace(/\D/g,'')))){E.textContent='Бұл кодпен осы құрылғыдан жұмыс тапсырылған. Қайта орындауға тек мұғалім рұқсат береді.';return}
  if(!$('pledge').checked){E.textContent='Адалдық уәдесіне белгі қойыңыз.';return}
  E.textContent='';E.style.color='var(--red)';
  store.set('bjb4_code',$('sCode').value.replace(/\D/g,''));store.set('bjb4_sDate',$('sDate').value.trim());
@@ -587,18 +588,19 @@ $('startBtn').onclick=()=>{
  holdOn();applyState();tick();document.querySelector('.task').scrollIntoView({behavior:'smooth'});
 };
 const hsh=s=>[...s].reduce((a,c)=>(a*33+c.charCodeAt(0))>>>0,5381);
-const lockPin=()=>{if(hsh($('lockPin').value.trim())!==2088441055){$('lockErr').textContent='PIN-код қате.';return false}$('lockPin').value='';$('lockErr').textContent='';return true};
+const PINS=[2088441055,2088324431],pinOk=v=>PINS.includes(hsh(String(v).replace(/\D/g,'')));
+const lockPin=()=>{if(!pinOk($('lockPin').value)){$('lockErr').textContent='PIN-код қате.';return false}$('lockPin').value='';$('lockErr').textContent='';return true};
 $('lockAllow').onclick=()=>{if(!lockPin())return;const v=viol[viol.length-1];if(v){v.ok=Date.now();start+=v.ok-v.t;store.set('bjb4_start',start);store.set('bjb4_viol',JSON.stringify(viol))}
  state='active';store.set('bjb4_state',state);lastAny=0;holdOn();applyState();tick()};
 $('lockEnd').onclick=()=>{if(lockPin())finish()};
-$('codeBtn').onclick=()=>{if(hsh($('pin').value.trim())!==2088441055){$('pinErr').textContent='PIN-код қате.';$('codeOut').textContent='';return}$('pinErr').textContent='';const c=makeCode();$('codeOut').textContent=c.slice(0,3)+' '+c.slice(3)};
+$('codeBtn').onclick=()=>{if(!pinOk($('pin').value)){$('pinErr').textContent='PIN-код қате.';$('codeOut').textContent='';return}$('pinErr').textContent='';const c=makeCode();$('codeOut').textContent=c};
 function drawWm(){const w=$('wm');if(state==='idle'){w.hidden=true;return}const t=($('sName').value.trim()+' · '+($('sDate').value.trim())+' · '+($('sCode').value||'')).replace(/[<&>]/g,'');
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="360" height="160"><text x="10" y="90" transform="rotate(-20 180 80)" font-family="sans-serif" font-size="18" font-weight="700" fill="#000">${t}</text></svg>`;
  w.style.backgroundImage='url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';w.hidden=false}
 ['copy','cut'].forEach(ev=>document.addEventListener(ev,e=>{if(state==='active'&&!(e.target.closest&&e.target.closest('textarea'))){e.preventDefault()}}));
 document.addEventListener('selectstart',e=>{if(state==='active'&&!(e.target.closest&&e.target.closest('textarea,input')))e.preventDefault()});
 document.addEventListener('contextmenu',e=>{if(state==='active')e.preventDefault()});
-$('resetBtn').onclick=()=>{if(hsh($('pin').value.trim())!==2088441055){$('pinErr').textContent='PIN-код қате.';return}
+$('resetBtn').onclick=()=>{if(!pinOk($('pin').value)){$('pinErr').textContent='PIN-код қате.';return}
  state='idle';Object.keys(localStorage).filter(k=>k.startsWith('bjb4')).forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.reload()};
 counts();
 if(tries)$('tries').textContent='Тексеру саны: '+tries;
